@@ -1,0 +1,386 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapport de veille - 2026-07-11_04-16-24</title>
+    <style>
+        /* ====== STYLE GÉNÉRAL ====== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #f0f2f5;
+            color: #333;
+        }
+        
+        /* ====== EN-TÊTE ====== */
+        .header {
+            background: linear-gradient(135deg, #1a3a2a, #2d5a3a);
+            color: white;
+            padding: 30px 35px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .header h1 { font-size: 28px; margin-bottom: 8px; }
+        .header .meta { 
+            display: flex; 
+            flex-wrap: wrap; 
+            gap: 20px; 
+            font-size: 14px; 
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+        .header .badge {
+            display: inline-block;
+            background: #27ae60;
+            color: white;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        
+        /* ====== STATISTIQUES ====== */
+        .stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            background: white;
+            padding: 20px 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .stats-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: #555;
+        }
+        .stats-item .number {
+            font-weight: bold;
+            color: #2d5a3a;
+            font-size: 18px;
+        }
+        
+        /* ====== ARTICLES ====== */
+        .article {
+            background: white;
+            padding: 22px 25px;
+            margin-bottom: 18px;
+            border-radius: 10px;
+            border-left: 5px solid #3498db;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .article:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .article .titre {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1a3a2a;
+            margin-bottom: 6px;
+        }
+        .article .source {
+            color: #7f8c8d;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+        .article .resume {
+            margin: 10px 0;
+            line-height: 1.7;
+            color: #444;
+        }
+        .article .lien {
+            display: inline-block;
+            color: #2d5a3a;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 5px 0;
+            border-bottom: 2px solid transparent;
+            transition: 0.3s;
+        }
+        .article .lien:hover {
+            border-bottom-color: #2d5a3a;
+        }
+        
+        /* ====== BADGES ====== */
+        .badge-recommande {
+            background: #27ae60;
+            color: white;
+            padding: 3px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-left: 10px;
+            font-weight: bold;
+        }
+        .badge-a-lire {
+            background: #f39c12;
+            color: white;
+            padding: 3px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-left: 10px;
+            font-weight: bold;
+        }
+        .badge-score {
+            background: #3498db;
+            color: white;
+            padding: 2px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            margin-left: 8px;
+        }
+        
+        /* ====== PIED DE PAGE ====== */
+        .footer {
+            text-align: center;
+            color: #888;
+            margin-top: 35px;
+            padding: 20px;
+            border-top: 1px solid #ddd;
+            font-size: 13px;
+        }
+        .footer a {
+            color: #2d5a3a;
+            text-decoration: none;
+        }
+        
+        /* ====== RESPONSIVE ====== */
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            .header { padding: 20px; }
+            .header h1 { font-size: 22px; }
+            .article { padding: 15px; }
+            .stats { flex-direction: column; gap: 8px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ====== EN-TÊTE ====== -->
+    <div class="header">
+        <h1>📰 Rapport de veille documentaire</h1>
+        <div class="meta">
+            <span>📅 <strong>Date :</strong> 11/07/2026 à 04:16</span>
+            <span>📌 <strong>Sujet :</strong> SÃ©curitÃ© alimentaire</span>
+            <span>📊 <strong>Articles :</strong> 9</span>
+            <span class="badge">🤖 Agent actif</span>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div class="stats-item">📊 <span class="number">9</span> articles</div>
+        <div class="stats-item">⭐ Score max : <span class="number">45</span></div>
+        <div class="stats-item">📈 Score moyen : <span class="number">21.7</span></div>
+        <div class="stats-item">📚 Sources : <span class="number">1</span></div>
+    </div>
+
+    <div class="article">
+        <div class="titre">
+            1. La recherche agronomique levier de la résilience de l’agriculture marocaine
+            <span class="badge-recommande">⭐ RECOMMANDÉ</span>
+            <span class="badge-score">Score : 45</span>
+        </div>
+        <div class="source">
+            📌 INRA Maroc &nbsp;|&nbsp; 📅 2026-07-11
+        </div>
+        <div class="resume">
+            Résumé non disponible
+        </div>
+        <a href="
+
+
+
+
+https://www.inra.org.ma/fr/content/la-recherche-agronomique-levier-de-la-resilience-de-lagriculture-marocaine-3
+
+
+" target="_blank" class="lien">🔗 Lire l'article original</a>
+    </div>
+
+    <div class="article">
+        <div class="titre">
+            2. Congrès International des oasis et du Palmier Dattier 2025 Abstracts Proceedings
+            <span class="badge-a-lire">🔥 À lire</span>
+            <span class="badge-score">Score : 35</span>
+        </div>
+        <div class="source">
+            📌 INRA Maroc &nbsp;|&nbsp; 📅 2026-07-11
+        </div>
+        <div class="resume">
+            Résumé non disponible
+        </div>
+        <a href="
+
+
+
+
+https://www.inra.org.ma/fr/content/congres-international-des-oasis-et-du-palmier-dattier-2025-abstracts-proceedings-0
+
+
+" target="_blank" class="lien">🔗 Lire l'article original</a>
+    </div>
+
+    <div class="article">
+        <div class="titre">
+            3. Catalogue des critères de qualité de la poudre et de l’huile des noyaux des dattes (Phoenix dactylifera L.) de 30 variétés marocaines
+            
+            <span class="badge-score">Score : 25</span>
+        </div>
+        <div class="source">
+            📌 INRA Maroc &nbsp;|&nbsp; 📅 2026-07-11
+        </div>
+        <div class="resume">
+            Résumé non disponible
+        </div>
+        <a href="
+
+
+
+
+https://www.inra.org.ma/fr/content/catalogue-des-criteres-de-qualite-de-la-poudre-et-de-lhuile-des-noyaux-des-dattes-phoenix-0
+
+
+" target="_blank" class="lien">🔗 Lire l'article original</a>
+    </div>
+
+    <div class="article">
+        <div class="titre">
+            4. Activités de recherche
+            
+            <span class="badge-score">Score : 15</span>
+        </div>
+        <div class="source">
+            📌 INRA Maroc &nbsp;|&nbsp; 📅 2026-07-11
+        </div>
+        <div class="resume">
+            Résumé non disponible
+        </div>
+        <a href="#" target="_blank" class="lien">🔗 Lire l'article original</a>
+    </div>
+
+    <div class="article">
+        <div class="titre">
+            5. Unités de Recherche
+            
+            <span class="badge-score">Score : 15</span>
+        </div>
+        <div class="source">
+            📌 INRA Maroc &nbsp;|&nbsp; 📅 2026-07-11
+        </div>
+        <div class="resume">
+            Résumé non disponible
+        </div>
+        <a href="#" target="_blank" class="lien">🔗 Lire l'article original</a>
+    </div>
+
+    <div class="article">
+        <div class="titre">
+            6. Nouvelles Obtentions Variétales INRA 2026
+            
+            <span class="badge-score">Score : 15</span>
+        </div>
+        <div class="source">
+            📌 INRA Maroc &nbsp;|&nbsp; 📅 2026-07-11
+        </div>
+        <div class="resume">
+            Résumé non disponible
+        </div>
+        <a href="
+
+
+
+
+https://www.inra.org.ma/fr/content/nouvelles-obtentions-varietales-inra-2026-0
+
+
+" target="_blank" class="lien">🔗 Lire l'article original</a>
+    </div>
+
+    <div class="article">
+        <div class="titre">
+            7. Guide pour conduire les essais de démonstration
+            
+            <span class="badge-score">Score : 15</span>
+        </div>
+        <div class="source">
+            📌 INRA Maroc &nbsp;|&nbsp; 📅 2026-07-11
+        </div>
+        <div class="resume">
+            Résumé non disponible
+        </div>
+        <a href="
+
+
+
+
+https://www.inra.org.ma/fr/content/guide-pour-conduire-les-essais-de-demonstration-0
+
+
+" target="_blank" class="lien">🔗 Lire l'article original</a>
+    </div>
+
+    <div class="article">
+        <div class="titre">
+            8. Nouvelles obtentions Variétales INRA 2025
+            
+            <span class="badge-score">Score : 15</span>
+        </div>
+        <div class="source">
+            📌 INRA Maroc &nbsp;|&nbsp; 📅 2026-07-11
+        </div>
+        <div class="resume">
+            Résumé non disponible
+        </div>
+        <a href="
+
+
+
+
+https://www.inra.org.ma/fr/content/nouvelles-obtentions-varietales-inra-2025-0
+
+
+" target="_blank" class="lien">🔗 Lire l'article original</a>
+    </div>
+
+    <div class="article">
+        <div class="titre">
+            9. Nouvelles Obtentions Variétales INRA
+            
+            <span class="badge-score">Score : 15</span>
+        </div>
+        <div class="source">
+            📌 INRA Maroc &nbsp;|&nbsp; 📅 2026-07-11
+        </div>
+        <div class="resume">
+            Résumé non disponible
+        </div>
+        <a href="
+
+
+
+
+https://www.inra.org.ma/fr/content/nouvelles-obtentions-varietales-inra-3
+
+
+" target="_blank" class="lien">🔗 Lire l'article original</a>
+    </div>
+
+    <div class="footer">
+        <p>
+            Rapport généré automatiquement par l'<strong>Agent de veille documentaire</strong>
+            <br>
+            11/07/2026 à 04:16
+        </p>
+    </div>
+</body>
+</html>

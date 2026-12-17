@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - ClariDoc</title>
+    <link rel="stylesheet" href="admin.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+    <!-- ============================================================ -->
+    <!-- 1. PAGE DE LOGIN (visible au départ)                         -->
+    <!-- ============================================================ -->
+    <div id="loginPage" style="display:flex;justify-content:center;align-items:center;height:100vh;background:#f0fbf8;">
+        <div style="background:white;padding:40px;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,0.1);max-width:400px;width:100%;border-left:5px solid #05b38d;">
+            <h1 style="color:#0d6b54;font-size:28px;margin-bottom:5px;">Administration</h1>
+            <p style="color:#888;font-size:14px;margin-bottom:30px;">Veuillez vous authentifier</p>
+            
+            <form id="loginForm" onsubmit="return authentifier(event)">
+                <div style="margin-bottom:15px;">
+                    <label style="display:block;font-weight:600;margin-bottom:5px;color:#1a2a3a;">Mot de passe</label>
+                    <input type="password" id="passwordInput" style="width:100%;padding:12px;border:2px solid #e8ecf0;border-radius:8px;font-size:14px;outline:none;transition:border-color 0.3s;" placeholder="Entrez le mot de passe" required>
+                </div>
+                <button type="submit" style="width:100%;padding:12px;background:linear-gradient(135deg,#05b38d,#0acba2);color:white;border:none;border-radius:8px;font-size:16px;font-weight:600;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;">
+                    Se connecter
+                </button>
+                <div id="loginError" style="color:#e74c3c;margin-top:10px;text-align:center;font-size:14px;display:none;">Mot de passe incorrect</div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 2. PAGE ADMIN (cachée au départ)                             -->
+    <!-- ============================================================ -->
+    <div id="adminPage" style="display:none;">
+
+        <header>
+            <div class="logo">
+                <h1>Administration</h1>
+                <p>ClariDoc - Veille documentaire</p>
+            </div>
+            <div class="header-right">
+                <button onclick="deconnecter()" class="btn-deconnexion">Se deconnecter</button>
+                <a href="index.html" class="btn-retour">Retour</a>
+            </div>
+        </header>
+
+        <main>
+            <!-- Dashboard -->
+            <section id="dashboard" class="section">
+                <h2>Dashboard des collectes</h2>
+                <div class="stats-grid" id="statsContainer">
+                    <div class="stat-card">
+                        <div class="stat-nombre" id="totalArticles">-</div>
+                        <div class="stat-label">Total articles</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-nombre" id="scrapingCount">-</div>
+                        <div class="stat-label">Web Scraping</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-nombre" id="apiCount">-</div>
+                        <div class="stat-label">API REST</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-nombre" id="rssCount">-</div>
+                        <div class="stat-label">Flux RSS</div>
+                    </div>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="collecteChart"></canvas>
+                </div>
+                <div class="info-extra">
+                    <p><strong>Derniere collecte :</strong> <span id="derniereCollecte">-</span></p>
+                    <p><strong>Sources actives :</strong> <span id="sourcesActives">-</span></p>
+                </div>
+            </section>
+
+            <!-- Gestion des sources -->
+            <section id="sources" class="section">
+                <h2>Gestion des sources</h2>
+                <div class="form-ajout">
+                    <input type="text" id="sourceNom" placeholder="Nom de la source">
+                    <input type="text" id="sourceUrl" placeholder="URL">
+                    <select id="sourceMethode">
+                        <option value="scraping">Web Scraping</option>
+                        <option value="api">API REST</option>
+                        <option value="rss">Flux RSS</option>
+                    </select>
+                    <button onclick="ajouterSource()" class="btn-ajouter">Ajouter</button>
+                </div>
+                <div id="sourcesList">
+                    <p class="loading">Chargement des sources...</p>
+                </div>
+            </section>
+
+            <!-- Gestion des articles -->
+            <section id="articles" class="section">
+                <h2>Gestion des articles</h2>
+                <div class="filtres">
+                    <label>
+                        <input type="checkbox" id="afficherCaches" onchange="chargerArticles()">
+                        Afficher les articles caches
+                    </label>
+                    <button onclick="chargerArticles()" class="btn-recharger">Recharger</button>
+                </div>
+                <div id="articlesList">
+                    <p class="loading">Chargement des articles...</p>
+                </div>
+            </section>
+
+            <!-- Logs -->
+            <section id="logs" class="section">
+                <h2>Logs de collecte</h2>
+                <div id="logsContainer">
+                    <p class="loading">Chargement des logs...</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Admin - ClariDoc 2026</p>
+        </footer>
+
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 3. MODALE D'INFORMATION ADMIN (au chargement)                -->
+    <!-- ============================================================ -->
+    <div class="admin-modal-overlay" id="adminInfoModal">
+        <div class="admin-modal">
+            <div class="admin-modal-header">
+                <h3>Bienvenue dans l'espace Administration</h3>
+            </div>
+            <div class="admin-modal-body">
+                <p>Cette page est réservée à l'<strong>administration de ClariDoc</strong>.</p>
+                <p>En tant qu'administrateur, vous pouvez :</p>
+                <ul>
+                    <li>Consulter le <strong>dashboard</strong> des collectes et les statistiques</li>
+                    <li>Gérer les <strong>sources</strong> : ajouter, activer/désactiver, supprimer</li>
+                    <li>Gérer les <strong>articles</strong> : cacher, restaurer ou supprimer des publications</li>
+                    <li>Consulter les <strong>logs</strong> de collecte</li>
+                </ul>
+                <p class="admin-modal-small">Toute action est confirmée avant d'être appliquée.</p>
+            </div>
+            <div class="admin-modal-footer">
+                <button onclick="fermerAdminInfoModal()" class="btn-admin-agree">J'ai compris</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification toast -->
+    <div id="adminToast" class="admin-toast"></div>
+
+    <!-- ============================================================ -->
+    <!-- 4. MODALE DE CONFIRMATION GENERIQUE                          -->
+    <!-- ============================================================ -->
+    <div class="confirm-modal-overlay" id="confirmModal">
+        <div class="confirm-modal">
+            <div class="confirm-modal-body" id="confirmMessage">
+                Confirmer cette action ?
+            </div>
+            <div class="confirm-modal-footer">
+                <button onclick="confirmerAction()" class="btn-confirm-yes">Oui</button>
+                <button onclick="annulerAction()" class="btn-confirm-no">Annuler</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{
+  "sujet": "Sécurité alimentaire",
+  "mots_cles": [
+    "variétale",
+    "guide",
+    "synthèse",
+    "congrès",
+    "oasis",
+    "palmier",
+    "dattier",
+    "catalogue",
+    "qualité",
+    "recherche",
+    "agronomique",
+    "résilience",
+    "agriculture",
+    "production",
+    "irrigation",
+    "céréale",
+    "obtention",
+    "marocaine",
+    "food security",
+    "security",
+    "international",
+    "food",
+    "safety",
+    "liberalization",
+    "governance",
+    "ngo"
+  ],
+  "sources": {
+    "INRA": {
+      "url": "https://www.inra.org.ma/fr/documents-scientifiques-et-techniques",
+      "methode": "scraping",
+      "actif": true
+    },
+    "HAL Archives-Ouvertes": {
+      "url": "https://api.hal.science/search?q=s%C3%A9curit%C3%A9+alimentaire&rows=10&lang=fr",
+      "methode": "api",
+      "actif": true
+    },
+    "arXiv Agriculture": {
+      "url": "http://export.arxiv.org/api/query?search_query=all:%22food+security%22&max_results=10&sortBy=submittedDate&sortOrder=descending",
+      "methode": "rss",
+      "actif": true
+    }
+  },
+  "frequence": "daily",
+  "email": "ton_email@gmail.com"
+}

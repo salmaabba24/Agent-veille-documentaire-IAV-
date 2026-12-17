@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClariDoc - Veille documentaire scientifique</title>
+       <link rel="stylesheet" href="style.css?v=2">
+
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <div>
+                <h1>ClariDoc</h1>
+                <p>Veille documentaire scientifique automatisée</p>
+            </div>
+        </div>
+        <!-- ===== SECTION SUPPRIMÉE ===== -->
+        <!-- <div class="header-right"> -->
+        <!--     <span class="agent-badge"> Veille active</span> -->
+        <!--     <span class="status-badge" id="statusBadge">DESACTIVE</span> -->
+        <!-- </div> -->
+    </header>
+
+    <!-- Navigation supprimée -->
+
+    <section class="controls-section">
+        <div class="container">
+            <div class="controls-box">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Sujet..." value="Securite alimentaire">
+                    <button id="btnLancer" onclick="lancerCollecte()" class="btn-user">Lancer la collecte</button>
+                </div>
+            </div>
+            <div class="mode-indicator" id="modeIndicator">Articles classés avec résumés et scores</div>
+        </div>
+    </section>
+
+    <section class="documents-section">
+        <div class="container">
+            <h2>Publications scientifiques</h2>
+            <p class="subtitle" id="subtitle">Liste des publications analysées et classées par l'agent</p>
+            <div id="loadingIndicator" style="display:none;"><div class="loader"></div><p>Collecte en cours...</p></div>
+            <div id="documentsContainer"></div>
+            <div class="stats-footer">
+                <span id="statsCount">0 documents</span>
+                <span id="statsMode"> Mode : Agent</span>
+                <span id="statsDate">Derniere mise a jour : Aucune</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Modal -->
+    <div class="info-modal-overlay" id="infoModal">
+        <div class="info-modal">
+            <div class="info-modal-header">
+                <h3>Bienvenue sur ClariDoc</h3>
+            </div>
+            <div class="info-modal-body">
+                <p>Cette page contient des résultats générés par un <strong>agent intelligent de veille documentaire</strong>.</p>
+                <p>L'agent collecte automatiquement des articles scientifiques, extrait leur contenu, génère des résumés intelligents et les classe par pertinence pour vous aider à découvrir plus facilement les publications qui vous intéressent.</p>
+                <p class="info-modal-small">Les articles présentés sont issus de sources scientifiques vérifiées et analysés par intelligence artificielle.</p>
+            </div>
+            <div class="info-modal-footer">
+                <button onclick="fermerInfoModal()" class="btn-info-agree btn-user">J'ai compris</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Popup -->
+    <div class="chatbot-popup" id="chatbotPopup">
+        <div class="chatbot-header">
+            <h3> Chatbot RAG - Veille documentaire</h3>
+            <button class="close-btn" onclick="fermerChatbot()">×</button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="message assistant">
+                Bonjour ! Je suis votre assistant de veille documentaire. Posez-moi une question sur les articles collectes.
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatbotInput" placeholder="Posez votre question..." onkeypress="if(event.key==='Enter') envoyerMessage()">
+            <button onclick="envoyerMessage()" class="btn-user">Envoyer</button>
+        </div>
+    </div>
+
+    <!-- Bouton flottant Chat -->
+    <button onclick="ouvrirChatbotPopup()" class="chat-floating-btn btn-user">
+        💬 Chat
+    </button>
+
+    <footer>
+        <div class="footer-content">
+            <div><p>2026 - ClariDoc</p></div>
+            <div><p>Agent : <span id="statusFooter">Desactive</span></p></div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
