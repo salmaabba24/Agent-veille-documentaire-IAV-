@@ -1,0 +1,112 @@
+\babel@toc {french}{}\relax 
+\contentsline {section}{Dédicace}{1}{Doc-Start}%
+\contentsline {section}{Remerciements}{2}{Doc-Start}%
+\contentsline {section}{Résumé}{3}{Doc-Start}%
+\contentsline {section}{Abstract}{4}{Doc-Start}%
+\contentsline {section}{Introduction générale}{11}{section*.3}%
+\contentsline {section}{Liste des abréviations}{13}{section*.3}%
+\contentsline {section}{\numberline {1}Contexte général du projet}{15}{section.1}%
+\contentsline {subsection}{Introduction du chapitre 1}{15}{section*.4}%
+\contentsline {subsection}{\numberline {1.1}Présentation de l'organisme hôte}{15}{subsection.1.1}%
+\contentsline {subsubsection}{\numberline {1.1.1}Identité de l'organisme}{15}{subsubsection.1.1.1}%
+\contentsline {subsubsection}{\numberline {1.1.2}Présentation du Centre de Documentation}{15}{subsubsection.1.1.2}%
+\contentsline {subsubsection}{\numberline {1.1.3}Missions et services du Centre de Documentation}{16}{subsubsection.1.1.3}%
+\contentsline {subsection}{\numberline {1.2}Projet de stage}{16}{subsection.1.2}%
+\contentsline {subsubsection}{\numberline {1.2.1}Contexte et constat}{16}{subsubsection.1.2.1}%
+\contentsline {subsubsection}{\numberline {1.2.2}Enjeux du projet}{16}{subsubsection.1.2.2}%
+\contentsline {subsubsection}{\numberline {1.2.3}Problématique}{17}{subsubsection.1.2.3}%
+\contentsline {subsubsection}{\numberline {1.2.4}Objectifs du stage}{17}{subsubsection.1.2.4}%
+\contentsline {subsubsection}{\numberline {1.2.5}Positionnement par rapport aux outils existants}{18}{subsubsection.1.2.5}%
+\contentsline {subsection}{\numberline {1.3}Conduite de projet}{18}{subsection.1.3}%
+\contentsline {subsubsection}{\numberline {1.3.1}Méthodologie de travail}{18}{subsubsection.1.3.1}%
+\contentsline {subsection}{Conclusion du chapitre 1}{18}{section*.7}%
+\contentsline {section}{\numberline {2}État de l'art}{21}{section.2}%
+\contentsline {subsection}{Introduction du chapitre 2}{21}{section*.8}%
+\contentsline {subsection}{\numberline {2.1}Notions fondamentales}{21}{subsection.2.1}%
+\contentsline {subsubsection}{\numberline {2.1.1}Traitement Automatique du Langage (NLP)}{21}{subsubsection.2.1.1}%
+\contentsline {subsubsection}{\numberline {2.1.2}Grands modèles de langage (LLM)}{22}{subsubsection.2.1.2}%
+\contentsline {subsubsection}{\numberline {2.1.3}Embeddings et similarité sémantique}{23}{subsubsection.2.1.3}%
+\contentsline {subsubsection}{\numberline {2.1.4}RAG (Retrieval-Augmented Generation)}{26}{subsubsection.2.1.4}%
+\contentsline {subsubsection}{\numberline {2.1.5}API, flux RSS et web scraping}{29}{subsubsection.2.1.5}%
+\contentsline {subsection}{\numberline {2.2}Sources documentaires}{31}{subsection.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.1}INRA Maroc}{32}{subsubsection.2.2.1}%
+\contentsline {section}{\numberline {3}Conception et architecture}{34}{section.3}%
+\contentsline {subsection}{Introduction du chapitre 3}{34}{section*.24}%
+\contentsline {subsection}{\numberline {3.1}Spécifications fonctionnelles}{34}{subsection.3.1}%
+\contentsline {subsubsection}{\numberline {3.1.1}Cartographie des sources (F1)}{34}{subsubsection.3.1.1}%
+\contentsline {subsubsection}{\numberline {3.1.2}Connecteur de collecte modulaire (F2)}{34}{subsubsection.3.1.2}%
+\contentsline {subsection}{\numberline {3.2}Filtrage thématique (F3)}{34}{subsection.3.2}%
+\contentsline {subsubsection}{\numberline {3.2.1}Génération de fiches de lecture (F4)}{34}{subsubsection.3.2.1}%
+\contentsline {subsubsection}{\numberline {3.2.2}Diffusion périodique (F5)}{35}{subsubsection.3.2.2}%
+\contentsline {subsubsection}{\numberline {3.2.3}Alimentation du RAG (F6)}{35}{subsubsection.3.2.3}%
+\contentsline {subsection}{\numberline {3.3}Architecture du pipeline}{35}{subsection.3.3}%
+\contentsline {subsubsection}{\numberline {3.3.1}Phase 1 : Collecte}{36}{subsubsection.3.3.1}%
+\contentsline {subsubsection}{\numberline {3.3.2}Phase 2 : Filtrage et enrichissement}{36}{subsubsection.3.3.2}%
+\contentsline {subsubsection}{\numberline {3.3.3}Phase 3 : Indexation vectorielle (ChromaDB)}{36}{subsubsection.3.3.3}%
+\contentsline {subsubsection}{\numberline {3.3.4}Phase 4 : Diffusion}{37}{subsubsection.3.3.4}%
+\contentsline {subsubsection}{\numberline {3.3.5}Diagramme de cas d'utilisation}{37}{subsubsection.3.3.5}%
+\contentsline {subsection}{\numberline {3.4}Choix technologiques}{38}{subsection.3.4}%
+\contentsline {subsubsection}{\numberline {3.4.1}Langage de programmation : Python}{38}{subsubsection.3.4.1}%
+\contentsline {subsubsection}{\numberline {3.4.2}Environnement de développement : VS Code}{38}{subsubsection.3.4.2}%
+\contentsline {subsubsection}{\numberline {3.4.3}Modèles de langage : Llama 3.2:3b et Phi}{39}{subsubsection.3.4.3}%
+\contentsline {subsubsection}{\numberline {3.4.4}Gestion de version : Git et GitHub}{39}{subsubsection.3.4.4}%
+\contentsline {subsubsection}{\numberline {3.4.5}Base vectorielle : ChromaDB}{39}{subsubsection.3.4.5}%
+\contentsline {subsubsection}{\numberline {3.4.6}Approche d'apprentissage du chatbot : RAG}{39}{subsubsection.3.4.6}%
+\contentsline {subsection}{\numberline {3.5}Architecture technique}{39}{subsection.3.5}%
+\contentsline {subsubsection}{\numberline {3.5.1}Schéma de l'architecture technique}{40}{subsubsection.3.5.1}%
+\contentsline {subsubsection}{\numberline {3.5.2}Flux de communication entre les technologies}{40}{subsubsection.3.5.2}%
+\contentsline {subsubsection}{\numberline {3.5.3}Diagramme de séquence}{41}{subsubsection.3.5.3}%
+\contentsline {subsection}{\numberline {3.6}Modèle de données}{42}{subsection.3.6}%
+\contentsline {subsubsection}{\numberline {3.6.1}Structure des articles}{43}{subsubsection.3.6.1}%
+\contentsline {subsubsection}{\numberline {3.6.2}Stockage des données}{43}{subsubsection.3.6.2}%
+\contentsline {subsection}{Conclusion du chapitre 3}{43}{section*.30}%
+\contentsline {section}{\numberline {4}Implémentation}{45}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Introduction}{45}{subsection.4.1}%
+\contentsline {subsection}{Introduction du chapitre 4}{45}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Architecture et structure du projet}{45}{subsection.4.2}%
+\contentsline {subsubsection}{\numberline {4.2.1}Architecture générale du système}{45}{subsubsection.4.2.1}%
+\contentsline {subsubsection}{\numberline {4.2.2}Organisation modulaire}{46}{subsubsection.4.2.2}%
+\contentsline {subsubsection}{\numberline {4.2.3}Arborescence des fichiers}{46}{subsubsection.4.2.3}%
+\contentsline {subsubsection}{\numberline {4.2.4}Dépendances et environnement}{48}{subsubsection.4.2.4}%
+\contentsline {subsection}{\numberline {4.3}Module de collecte}{50}{subsection.4.3}%
+\contentsline {subsubsection}{\numberline {4.3.1}Objectif du module}{50}{subsubsection.4.3.1}%
+\contentsline {subsubsection}{\numberline {4.3.2}Architecture du module}{50}{subsubsection.4.3.2}%
+\contentsline {subsubsection}{\numberline {4.3.3}Collecte par Web Scraping (INRA Maroc)}{50}{subsubsection.4.3.3}%
+\contentsline {subsubsection}{\numberline {4.3.4}Collecte par flux Atom (arXiv Agriculture)}{52}{subsubsection.4.3.4}%
+\contentsline {subsubsection}{\numberline {4.3.5}Code de la collecte RSS}{52}{subsubsection.4.3.5}%
+\contentsline {subsubsection}{\numberline {4.3.6}Schéma du processus RSS}{53}{subsubsection.4.3.6}%
+\contentsline {subsubsection}{\numberline {4.3.7}Normalisation des données}{54}{subsubsection.4.3.7}%
+\contentsline {subsubsection}{\numberline {4.3.8}Sources exploitées}{54}{subsubsection.4.3.8}%
+\contentsline {subsubsection}{\numberline {4.3.9}Résultats de la collecte}{54}{subsubsection.4.3.9}%
+\contentsline {subsubsection}{\numberline {4.3.10}Méthode de filtrage par mots-clés}{55}{subsubsection.4.3.10}%
+\contentsline {subsubsection}{\numberline {4.3.11}Sélection des articles pertinents}{55}{subsubsection.4.3.11}%
+\contentsline {subsubsection}{\numberline {4.3.12}Résultats du filtrage}{56}{subsubsection.4.3.12}%
+\contentsline {subsection}{\numberline {4.4}Module de résumé automatique (Llama 3.2:3b)}{56}{subsection.4.4}%
+\contentsline {subsubsection}{\numberline {4.4.1}Introduction}{56}{subsubsection.4.4.1}%
+\contentsline {subsubsection}{\numberline {4.4.2}Installation et configuration d'Ollama et des modèles}{56}{subsubsection.4.4.2}%
+\contentsline {subsubsection}{\numberline {4.4.3}Prompt utilisé pour le résumé}{57}{subsubsection.4.4.3}%
+\contentsline {subsubsection}{\numberline {4.4.4}Code du module de résumé automatique}{58}{subsubsection.4.4.4}%
+\contentsline {subsubsection}{\numberline {4.4.5}Schéma du processus de résumé automatique}{61}{subsubsection.4.4.5}%
+\contentsline {subsubsection}{\numberline {4.4.6}Exemple de résumé généré}{62}{subsubsection.4.4.6}%
+\contentsline {subsection}{\numberline {4.5}Module de recommandation}{62}{subsection.4.5}%
+\contentsline {subsubsection}{\numberline {4.5.1}Objectif du module}{62}{subsubsection.4.5.1}%
+\contentsline {subsubsection}{\numberline {4.5.2}Méthode de calcul du score}{62}{subsubsection.4.5.2}%
+\contentsline {subsubsection}{\numberline {4.5.3}Code du module de recommandation}{62}{subsubsection.4.5.3}%
+\contentsline {subsubsection}{\numberline {4.5.4}Schéma du processus de recommandation}{63}{subsubsection.4.5.4}%
+\contentsline {subsubsection}{\numberline {4.5.5}Résultats du classement}{64}{subsubsection.4.5.5}%
+\contentsline {subsection}{\numberline {4.6}Module de diffusion}{64}{subsection.4.6}%
+\contentsline {subsubsection}{\numberline {4.6.1}Objectif du module}{64}{subsubsection.4.6.1}%
+\contentsline {subsubsection}{\numberline {4.6.2}Exécution du pipeline}{64}{subsubsection.4.6.2}%
+\contentsline {subsubsection}{\numberline {4.6.3}Rapport HTML généré}{66}{subsubsection.4.6.3}%
+\contentsline {subsubsection}{\numberline {4.6.4}Interface utilisateur publique}{67}{subsubsection.4.6.4}%
+\contentsline {subsubsection}{\numberline {4.6.5}Interface d'administration}{68}{subsubsection.4.6.5}%
+\contentsline {subsubsection}{\numberline {4.6.6}Résultats du module}{71}{subsubsection.4.6.6}%
+\contentsline {subsection}{\numberline {4.7}Module RAG et Chatbot}{71}{subsection.4.7}%
+\contentsline {subsubsection}{\numberline {4.7.1}Introduction}{71}{subsubsection.4.7.1}%
+\contentsline {subsubsection}{\numberline {4.7.2}Principe du RAG}{72}{subsubsection.4.7.2}%
+\contentsline {subsubsection}{\numberline {4.7.3}Architecture technique}{72}{subsubsection.4.7.3}%
+\contentsline {subsubsection}{\numberline {4.7.4}Indexation des articles dans ChromaDB}{72}{subsubsection.4.7.4}%
+\contentsline {subsubsection}{\numberline {4.7.5}Code du chatbot}{73}{subsubsection.4.7.5}%
+\contentsline {subsubsection}{\numberline {4.7.6}Démonstration du chatbot}{76}{subsubsection.4.7.6}%
+\contentsline {section}{Conclusion générale}{78}{figure.caption.73}%
+\contentsline {section}{Bibliographie}{80}{figure.caption.73}%

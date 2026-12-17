@@ -1,0 +1,1120 @@
+\noindent
+{\Large \textbf{Chapitre 4 : }}
+
+\vspace{0.5cm}
+
+\noindent
+{\Large \textbf{Implémentation}}
+
+\vspace{1cm}
+
+% ===================================================================
+% SOMMAIRE DU CHAPITRE 4
+% ===================================================================
+
+\begin{center}
+    \textbf{SOMMAIRE}
+
+    \vspace{0.1cm}
+    \rule{\linewidth}{0.5pt}
+
+    \begin{enumerate}[label=\textbf{\arabic*}.]
+        \item \textbf{Introduction}
+        
+        \item \textbf{Architecture et structure du projet}
+        
+        \item \textbf{Module de collecte}
+        
+        \item \textbf{Module de filtrage}
+        
+        \item \textbf{Module de résumé automatique}
+        
+        \item \textbf{Module de recommandation}
+        
+        \item \textbf{Module de diffusion}
+        
+        \item \textbf{Module RAG et chatbot}
+        
+        \item \textbf{Interface web}
+        
+        \item \textbf{Conclusion}
+    \end{enumerate}
+
+    \rule{\linewidth}{0.5pt}
+\end{center}
+
+\newpage
+
+% ============================================================
+% CHAPITRE 4 : IMPLÉMENTATION
+% ============================================================
+
+\section{Implémentation}
+
+% ============================================================
+% 4.1 INTRODUCTION
+% ============================================================
+
+\subsection{Introduction}
+\addcontentsline{toc}{subsection}{Introduction du chapitre 4}  % ← AJOUTÉ POUR LA TABLE DES MATIÈRES
+
+\noindent
+Ce chapitre présente l'implémentation concrète du prototype d'agent de veille documentaire. Il détaille la mise en œuvre de chaque module composant le système, en présentant les choix techniques effectués, les algorithmes utilisés ainsi que les extraits de code significatifs. L'architecture modulaire adoptée permet une évolutivité et une maintenabilité du système. L'implémentation suit le pipeline défini dans le chapitre précédent : collecte, filtrage, résumé, recommandation, diffusion, auquel s'ajoute le module RAG et chatbot pour l'interaction avec les utilisateurs.
+
+% ============================================================
+% 4.2 ARCHITECTURE ET STRUCTURE DU PROJET
+% ============================================================
+
+\subsection{Architecture et structure du projet}
+
+% ============================================================
+% 4.2.1 Architecture générale du système
+% ============================================================
+
+\subsubsection{Architecture générale du système}
+
+L'architecture du système est organisée selon une approche \textbf{modulaire en couches}. Cette conception permet une séparation claire des responsabilités et facilite l'évolution du système.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{pics/imp1m.png}
+    \caption{Architecture générale du système}
+    \label{fig:architecture_generale}
+\end{figure}
+
+Comme l'illustre la figure \ref{fig:architecture_generale}, le système est structuré en quatre couches principales :
+
+\begin{itemize}[label=$\bullet$, leftmargin=1.5cm]
+    \item \textbf{Couche interface web} : Présentation des données et interaction utilisateur. Elle regroupe l'interface publique (consultation des articles, chatbot) et l'interface d'administration (gestion des sources, des articles, dashboard).
+    
+    \item \textbf{Couche API} : Point d'entrée pour les requêtes HTTP. L'API Flask expose les endpoints pour le chatbot (\texttt{/api/chat}) et l'administration (\texttt{/admin/*}).
+    
+    \item \textbf{Couche traitement} : Pipeline de traitement des données. Elle comprend les modules de collecte, filtrage, résumé, recommandation, diffusion et RAG.
+    
+    \item \textbf{Couche stockage} : Persistance des données. Elle regroupe ChromaDB (base vectorielle), les fichiers JSON (articles) et les logs.
+\end{itemize}
+
+Cette architecture en couches offre plusieurs avantages : une séparation claire des responsabilités, une évolutivité facilitée et une maintenance simplifiée.
+
+% ============================================================
+% 4.2.2 Organisation modulaire
+% ============================================================
+
+\subsubsection{Organisation modulaire}
+
+\noindent
+\textbf{a) Principe de l'organisation modulaire}  % ← CHANGÉ : a) au lieu de 4.2.2.1
+
+L'organisation modulaire repose sur plusieurs principes fondamentaux :
+
+\begin{itemize}[label=$\bullet$, leftmargin=1.5cm]
+    \item \textbf{Responsabilité unique} : Chaque module a une et une seule fonction à remplir.
+    \item \textbf{Cohésion forte} : Les éléments d'un même module sont fortement liés entre eux.
+    \item \textbf{Couplage faible} : Les modules communiquent entre eux via des interfaces bien définies.
+    \item \textbf{Réutilisabilité} : Un module peut être réutilisé dans d'autres contextes.
+\end{itemize}
+
+\vspace{0.3cm}
+
+\noindent
+\textbf{b) Modules du système}  % ← CHANGÉ : b) au lieu de 4.2.2.2
+
+Le système est composé de huit modules principaux :
+
+\begin{itemize} [label=$\bullet$, leftmargin=1.5cm]
+    \item \textbf{Orchestrateur} (\texttt{agent\_veille.py}) : Coordination du pipeline de traitement.
+    \item \textbf{Collecte} (\texttt{collecte.py}) : Récupération des articles (INRA, HAL, arXiv) via scraping et API REST.
+    \item \textbf{Filtrage} (\texttt{filtrage.py}) : Sélection des articles pertinents.
+    \item \textbf{Résumé IA} (\texttt{resume\_llama.py}) : Génération des résumés avec Llama 3.2:3b.
+    \item \textbf{Recommandation} (\texttt{recommandation.py}) : Calcul des scores de pertinence.
+    \item \textbf{Diffusion} (\texttt{diffusion.py}) : Génération rapport HTML + JSON.
+    \item \textbf{RAG} (\texttt{chatbot.py}) : Indexation et recherche sémantique.
+    \item \textbf{API} (\texttt{agent\_api.py}) : Endpoints Flask (chatbot + admin).
+\end{itemize}
+
+Les avantages de cette architecture modulaire sont multiples :
+
+\begin{itemize} [label=$\bullet$, leftmargin=1.5cm]
+    \item \textbf{Maintenabilité} : Une modification dans un module n'affecte pas les autres.
+    \item \textbf{Évolutivité} : Ajout facile de nouvelles sources ou fonctionnalités.
+    \item \textbf{Testabilité} : Chaque module peut être testé indépendamment.
+    \item \textbf{Réutilisabilité} : Les modules peuvent être réutilisés dans d'autres projets.
+\end{itemize}
+
+% ============================================================
+% 4.2.3 Arborescence des fichiers
+% ============================================================
+
+\subsubsection{Arborescence des fichiers}
+
+L'organisation physique des fichiers reflète l'organisation modulaire du système.
+
+\begin{verbatim}
+mon_projet_veille/
+|
+|-- .env                          # Variables d'environnement
+|-- config.json                   # Configuration du projet
+|-- agent_api.py                  # API Flask
+|-- requirements.txt              # Dependances Python
+|
+|-- interface/                    # Interface web
+|   |-- index.html                # Interface publique
+|   |-- admin.html                # Interface d'administration
+|   |-- script.js                 # Logique JavaScript publique
+|   |-- admin.js                  # Logique JavaScript admin
+|   |-- style.css                 # Styles CSS publics
+|   |-- admin.css                 # Styles CSS admin
+|   +-- articles.json             # Donnees des articles collectes
+|
+|-- src/                          # Code source Python
+|   |-- agent_veille.py           # Orchestrateur
+|   |-- collecte.py               # Module de collecte
+|   |-- filtrage.py               # Module de filtrage
+|   |-- recommandation.py         # Module de score
+|   |-- diffusion.py              # Module de diffusion
+|   |-- chatbot.py                # Module RAG
+|   +-- resume_llama.py           # Module de resume
+|
+|-- data/
+|   +-- chromadb/                 # Base vectorielle ChromaDB
+|
+|-- logs/
+|   +-- collecte.log              # Historique des collectes
+|
++-- rapports/                     # Rapports HTML generes
+\end{verbatim}
+
+\begin{center}
+\textbf{Figure 13 — Arborescence du projet}
+\end{center}
+
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{3.5cm}|p{8.5cm}|}
+\hline
+\textbf{Fichier/Dossier} & \textbf{Description} \\
+\hline
+.env & Variables d'environnement : OLLAMA\_URL, MODEL\_NAME, MODEL\_NAME\_RESUME  \\ 
+config.json & Configuration : sujet, mots-cles, sources documentaires \\
+agent\_api.py & API Flask exposant les endpoints chatbot et admin \\
+requirements.txt & Liste des dependances Python du projet \\
+\hline
+interface/ & Interface web (HTML, CSS, JavaScript, donnees JSON) \\
+src/ & Code source Python (8 modules de traitement) \\
+data/chromadb/ & Base vectorielle ChromaDB (embeddings des articles) \\
+logs/ & Fichiers de logs (historique des collectes) \\
+rapports/ & Rapports HTML generes par l'agent \\
+\hline
+\end{tabular}
+\caption{Description des fichiers et dossiers}
+\label{tab:description_fichiers}
+\end{table}
+
+% ============================================================
+% 4.2.4 Dépendances et environnement
+% ============================================================
+
+\subsubsection{Dépendances et environnement}
+
+\noindent
+\textbf{a) Dépendances Python}  % ← CHANGÉ : a) au lieu de 4.2.4.1
+
+Les dépendances du projet sont gérées via le fichier \texttt{requirements.txt}. Chaque dépendance est accompagnée de sa version minimale requise.
+\begin{center}
+    
+\begin{verbatim}
+# Requirements.txt - Dependances du projet
+
+# Requetes HTTP et scraping
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+lxml>=4.9.0
+
+# Base vectorielle et embeddings
+chromadb>=0.4.0
+sentence-transformers>=2.2.0
+
+# Extraction de texte PDF
+pdfplumber>=0.10.0
+
+# API et serveur
+flask>=2.3.0
+flask-cors>=4.0.0
+
+# Flux RSS
+feedparser>=6.0.0
+
+# Variables d'environnement
+python-dotenv>=1.0.0
+\end{verbatim}
+
+\end{center}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{3.5cm}|p{8.5cm}|}
+\hline
+\textbf{Dépendance} & \textbf{Utilité} \\
+\hline
+requests & Requetes HTTP pour le scraping et les API \\
+beautifulsoup4 & Parsing HTML pour l'extraction des donnees (INRA) \\
+lxml & Parser HTML/XML compatible avec BeautifulSoup \\
+chromadb & Base de donnees vectorielle pour le RAG \\
+sentence-transformers & Generation des embeddings (all-MiniLM-L6-v2) \\
+pdfplumber & Extraction de texte depuis les PDF (INRA) \\
+flask & API REST pour le chatbot et l'admin \\
+flask-cors & Gestion CORS (cross-origin requests) \\
+feedparser & Lecture des flux Atom (arXiv) \\
+python-dotenv & Chargement des variables d'environnement \\
+\hline
+\end{tabular}
+\caption{Dépendances Python du projet}
+\label{tab:depandances}
+\end{table}
+
+\vspace{0.3cm}
+
+\noindent
+\textbf{b) Variables d'environnement}  % ← CHANGÉ : b) au lieu de 4.2.4.2
+
+Les variables d'environnement sont stockées dans un fichier \texttt{.env} à la racine du projet. Ce fichier contient les informations sensibles et configurables.
+
+\begin{verbatim}
+# Configuration du projet - À NE PAS PARTAGER SUR GITHUB
+OLLAMA_URL=http://localhost:11434
+MODEL_NAME=phi
+MODEL_NAME_RESUME=llama3.2:3b
+\end{verbatim}
+
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{3.5cm}|p{5cm}|p{3.5cm}|}
+\hline
+\textbf{Variable} & \textbf{Description} & \textbf{Valeur par défaut} \\
+\hline
+OLLAMA\_URL & URL du serveur Ollama & http://localhost:11434 \\
+MODEL\_NAME & Nom du modèle du chatbot & phi \\
+MODEL\_NAME\_RESUME & Modèle utilisé pour les résumés & llama3.2:3b \\
+\hline
+\end{tabular}
+\caption{Variables d'environnement du projet}
+\label{tab:env}
+\end{table}
+
+L'utilisation d'un fichier \texttt{.env} présente plusieurs avantages :
+
+\begin{itemize}[label=$\bullet$, leftmargin=1.5cm]
+    \item \textbf{Sécurité} : Les informations sensibles ne sont pas dans le code source.
+    \item \textbf{Portabilité} : Facile à modifier selon l'environnement (développement, production).
+    \item \textbf{Bonnes pratiques} : Séparation entre la configuration et le code.
+\end{itemize}
+
+% ============================================================
+% 4.2 MODULE DE COLLECTE
+% ============================================================
+
+\subsection{Module de collecte}
+
+\subsubsection{Objectif du module}
+
+Le module de collecte constitue la première étape du pipeline de veille documentaire. Il a pour objectif de récupérer automatiquement les articles scientifiques depuis les sources documentaires configurées. Dans le cadre de ce prototype, trois sources sont configurées : INRA Maroc (web scraping), HAL Archives-Ouvertes (API REST) et arXiv Agriculture (flux Atom, aucun résultat retourné).
+\subsubsection{Architecture du module}
+
+Le module de collecte est organisé autour d'une fonction orchestratrice \textbf{collecter\_tous\_articles()} qui parcourt l'ensemble des sources définies dans le fichier de configuration \textbf{config.json}. Pour chaque source, elle appelle le connecteur approprié et agrège les résultats dans une liste unique d'articles.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{pics/collectertous.png}
+    \caption{Fonction collecter\_tous\_articles()}
+    \label{fig:code_collecte}
+\end{figure}
+
+Cette architecture modulaire permet d'ajouter facilement de nouvelles sources en créant de nouveaux connecteurs sans modifier le reste du pipeline.
+
+\subsubsection{Collecte par Web Scraping (INRA Maroc)}
+
+Le site de l'INRA Maroc ne propose ni API publique ni flux RSS. La collecte est donc réalisée par \textbf{web scraping} à l'aide de la bibliothèque \texttt{BeautifulSoup}. Le script télécharge la page HTML, analyse sa structure et extrait les titres et liens des articles.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{pics/collecterinra.png}
+    \caption{Première partie de la fonction collecter\_articles\_inra()}
+    \label{fig:webScraping1}
+    
+\end{figure}
+
+
+\textbf{Fonctionnement du scraping :} la collecte commence par le chargement de la page d'accueil des documents scientifiques et techniques de l'INRA Maroc. Le script recherche ensuite les blocs de résultats, extrait les titres et les liens vers les publications, puis supprime les doublons. Pour chaque article retenu, il tente d'obtenir le texte complet : en priorité le PDF joint à la fiche, et à défaut le contenu principal de la page HTML. Le texte est nettoyé (scripts, menus, pied de page) et limité aux premiers kilocaractères utiles, afin de constituer un contenu suffisant pour la génération du résumé. Les cours de collecte sont espacés pour limiter la charge sur le serveur et réduire le risque de blocage.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{pics/etapescraping.png}
+    \caption{Processus de scraping INRA}
+    \label{fig:webScraping}
+\end{figure}
+
+\subsubsection{Collecte par flux Atom (arXiv Agriculture)}
+
+La source arXiv Agriculture est interrogée via son flux Atom. HAL Archives-Ouvertes est interrogée via son API REST. Contrairement au scraping, ces méthodes ne nécessitent pas d'analyse de pages HTML : le flux/API fournit directement les métadonnées des articles dans un format structuré.
+
+\subsubsection{Code de la collecte RSS}
+
+La collecte est réalisée par la fonction \texttt{collecter\_articles\_rss()} du fichier \texttt{collecte.py}. Elle utilise la bibliothèque \texttt{feedparser} pour parser le flux et extraire les informations de chaque entrée.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{pics/coderss.png}
+    \caption{Extrait du code de collecte RSS (initialisation, parsing et extraction des articles)}
+    \label{fig:code_rss_1}
+\end{figure}
+
+
+
+\subsubsection{Schéma du processus RSS}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{pics/shemarss.png}
+    \caption{Schéma du processus de collecte par flux Atom}
+    \label{fig:schema_rss}
+\end{figure}
+
+\textbf{Fonctionnement du schéma :}
+\begin{enumerate}[label=\arabic*., leftmargin=1.5cm]
+    \item \textbf{URL du flux Atom} : L'agent envoie une requête HTTP vers l'URL du flux (arXiv).
+    \item \textbf{Parsing XML} : La bibliothèque \texttt{feedparser} télécharge et parse le flux XML.
+    \item \textbf{Extraction des entrées} : Chaque entrée du flux contient un titre, un lien, une date et un résumé.
+    \item \textbf{Nettoyage} : Le résumé HTML est nettoyé pour ne garder que le texte brut.
+    \item \textbf{Normalisation} : Les articles sont formatés dans la structure commune du projet.
+    \item \textbf{Agrégation} : Les articles RSS sont ajoutés à la liste globale avec les articles scrapés.
+\end{enumerate}
+
+\subsubsection{Normalisation des données}
+
+Pour garantir l'interopérabilité entre les modules, tous les articles collectés sont normalisés selon un format commun, quelle que soit leur source d'origine :
+
+\begin{verbatim}
+{
+    "titre": "Titre de l'article",
+    "lien": "https://...",
+    "date": "2026-07-15",
+    "resume": "Resume ou extrait de l article",
+    "source": "INRA Maroc / HAL Archives-Ouvertes / arXiv Agriculture",
+    "methode": "scraping / rss"
+}
+\end{verbatim}
+
+\subsubsection{Sources exploitées}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{4cm}|p{3cm}|p{3cm}|p{3cm}|}
+\hline
+\textbf{Source} & \textbf{Méthode} & \textbf{Articles} & \textbf{Statut} \\
+\hline
+INRA Maroc & Web scraping & 8 & Actif \\
+\hline
+HAL Archives-Ouvertes & API REST & 10 & Actif \\
+\hline
+arXiv Agriculture & Flux Atom & 0 & Aucun résultat \\
+\hline
+\end{tabular}
+\caption{Sources documentaires exploitées}
+\label{tab:sources}
+\end{table}
+
+\subsubsection{Résultats de la collecte}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{4cm}|p{3cm}|}
+\hline
+\textbf{Métrique} & \textbf{Valeur} \\
+\hline
+Sources configurées & 3 (2 actives) \\
+Méthodes utilisées & Web scraping + API REST + flux Atom \\
+Total articles collectés & 18 \\
+\hline
+\end{tabular}
+\caption{Résultats de la collecte}
+\label{tab:resultats_collecte}
+\end{table}
+
+
+\subsubsection{Méthode de filtrage par mots-clés}
+
+Le filtrage repose sur une approche simple mais efficace : la recherche de mots-clés dans le titre et le résumé des articles. Chaque article est analysé et n'est conservé que s'il contient au moins un des mots-clés définis dans le fichier de configuration.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{pics/filragecode.png}
+    \caption{Fonction de filtrage des articles}
+    \label{fig:code_filtrage} 
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{pics/filtrage_schema.png}
+    \caption{Schéma du processus de filtrage}
+    \label{fig:filtrage}
+\end{figure}
+
+\subsubsection{Sélection des articles pertinents}
+
+Les mots-clés sont définis dans le fichier \texttt{config.json}. Cette approche permet de modifier facilement les critères de filtrage sans toucher au code source.
+
+\begin{verbatim}
+{
+  "sujet": "Sécurité alimentaire",
+  "mots_cles": [
+    "variétale", "guide", "synthèse", "congrès", "oasis",
+    "palmier", "dattier", "catalogue", "qualité", "recherche",
+    "agronomique", "résilience", "agriculture", "production",
+    "irrigation", "céréale", "obtention", "marocaine",
+    "food security", "security", "international",
+    "food", "safety", "liberalization", "governance", "ngo"
+  ]
+}
+\end{verbatim}
+
+Les mots-clés ont été choisis pour couvrir les thématiques principales du projet :
+\begin{itemize}[label=$\bullet$, leftmargin=1.5cm]
+    \item \textbf{Recherche agronomique} : variétale, agronomique, recherche, obtention
+    \item \textbf{Production agricole} : agriculture, production, irrigation, céréale
+    \item \textbf{Cultures spécifiques} : oasis, palmier, dattier
+    \item \textbf{Qualité et sécurité} : qualité, sécurité, alimentaire
+    \item \textbf{Durabilité} : résilience, guide, synthèse
+    \item \textbf{Thématiques internationales} : food security, international, NGO
+\end{itemize}
+
+\subsubsection{Résultats du filtrage}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{4cm}|p{3cm}|}
+\hline
+\textbf{Métrique} & \textbf{Valeur} \\
+\hline
+Articles bruts (collectés) & 18 \\
+Articles pertinents (après filtrage) & 16 \\
+Taux de conservation & 88,9\% \\
+\hline
+\end{tabular}
+\caption{Résultats du filtrage}
+\label{tab:resultats_filtrage}
+\end{table}
+
+Les articles collectés depuis l'ensemble des sources (INRA, HAL, arXiv) sont évalués selon leur correspondance avec les mots-clés. Ce filtrage permet de ne conserver que les publications réellement pertinentes pour le thème de la sécurité alimentaire, quelle que soit leur mode de collecte.
+% ============================================================
+% 4.5 MODULE DE RÉSUMÉ AUTOMATIQUE
+% ============================================================
+
+\subsection{Module de résumé automatique (Llama 3.2:3b)}
+
+\subsubsection{Introduction}
+
+Le module de résumé automatique utilise un modèle de langage via \textbf{Ollama} pour générer des résumés concis des articles collectés. Cette section présente les étapes d'installation et de configuration d'Ollama ainsi que le modèle \textbf{Llama 3.2:3b} utilisé.
+
+\subsubsection{Installation et configuration d'Ollama et des modèles}
+
+\noindent
+\textbf{a) Vérification de la version d'Ollama}
+
+\begin{center}
+    \fcolorbox{gray}{lightgray}{\parbox{0.7\textwidth}{
+        \texttt{\$ ollama -{}-version} \\
+        \texttt{ollama version 0.5.0}
+    }}
+\end{center}
+
+\vspace{0.3cm}
+
+\noindent
+\textbf{b) Téléchargement d'Ollama}
+
+Ollama est téléchargé depuis le site officiel :
+
+\begin{center}
+    \fcolorbox{gray}{lightgray}{\parbox{0.7\textwidth}{
+        \texttt{https://ollama.com/download/windows}
+    }}
+\end{center}
+
+\vspace{0.3cm}
+
+\noindent
+\textbf{c) Démarrage du serveur Ollama}
+
+Une fois installé, le serveur Ollama est démarré avec la commande suivante :
+
+\begin{center}
+    \fcolorbox{gray}{lightgray}{\parbox{0.7\textwidth}{
+        \texttt{ollama serve}
+    }}
+\end{center}
+
+\vspace{0.3cm}
+
+\noindent
+\textbf{d) Téléchargement du modèle Llama 3.2:3b}
+
+Le modèle Llama 3.2:3b est téléchargé via la commande suivante :
+
+\begin{center}
+    \fcolorbox{gray}{lightgray}{\parbox{0.7\textwidth}{
+        \texttt{ollama pull llama3.2:3b}
+    }}
+\end{center}
+
+\vspace{0.3cm}
+
+\noindent
+\textbf{e) Vérification des modèles installés}
+
+Pour vérifier que le modèle Llama 3.2:3b (et le modèle Phi utilisé par le chatbot) est bien installé :
+
+\begin{center}
+    \fcolorbox{gray}{lightgray}{\parbox{0.7\textwidth}{
+        \texttt{ollama list}
+    }}
+\end{center}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{pics/ollamalist.png}
+    \caption{Résultat de la commande \texttt{ollama list}}
+    \label{fig:ollama_list}
+\end{figure}
+
+% ============================================================
+% 4.5.2 PROMPT UTILISÉ POUR LE RÉSUMÉ
+% ============================================================
+
+\subsubsection{Prompt utilisé pour le résumé}
+
+Pour guider le modèle \textbf{Llama 3.2:3b} dans la génération des résumés, un prompt spécifique a été conçu. Ce prompt est défini dans le fichier \textbf{resume\_llama.py} et structuré en plusieurs parties :
+
+\begin{enumerate} [label=$\bullet$, leftmargin=1.5cm]
+    \item \textbf{Contexte} : Définition du rôle de l'assistant
+    \item \textbf{Données d'entrée} : Titre et contenu de l'article
+    \item \textbf{Instructions} : Contraintes de longueur et de contenu
+    \item \textbf{Sortie attendue} : Le résumé généré
+\end{enumerate}
+
+\noindent
+\textbf{Structure du prompt :}
+
+\begin{center}
+    \begin{verbatim}
+Tu es un assistant de veille documentaire spécialisé en [sujet].
+
+Article à résumer :
+Titre : [titre de l'article]
+Contenu : [contenu original]
+
+Instructions :
+1. Rédige un résumé de 3 à 4 phrases en français, basé UNIQUEMENT sur le contenu ci-dessus.
+2. N'invente aucune information qui n'est pas dans le contenu fourni.
+3. Commence directement par la première phrase du résumé.
+4. N'écris JAMAIS "Résumé :", "Voici le résumé", "Bien sûr" ou toute autre formule d'introduction.
+5. N'utilise pas de guillemets.
+
+Résumé (commence directement, sans aucun préambule) :
+    \end{verbatim}
+\end{center}
+
+\vspace{0.3cm}
+
+\noindent
+\textbf{Exemple de prompt complet dans le code :}
+
+\begin{center}
+    \begin{verbatim}
+prompt = f"""
+Tu es un assistant de veille documentaire spécialisé en {sujet}.
+
+Article à résumer :
+Titre : {article['titre']}
+Contenu : {article['resume']}
+
+Instructions :
+1. Rédige un résumé de 3 à 4 phrases en français, basé UNIQUEMENT sur le contenu ci-dessus.
+2. N'invente aucune information qui n'est pas dans le contenu fourni.
+3. Commence directement par la première phrase du résumé.
+4. N'écris JAMAIS "Résumé :", "Voici le résumé", "Bien sûr" ou toute autre formule d'introduction.
+5. N'utilise pas de guillemets.
+
+Résumé (commence directement, sans aucun préambule) :"""
+    \end{verbatim}
+\end{center}
+
+\vspace{0.3cm}
+
+\noindent
+\textbf{Explication des instructions :}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{3.5cm}|p{8.5cm}|}
+\hline
+\textbf{Instruction} & \textbf{Objectif} \\
+\hline
+"Rédige un résumé de 3 à 4 phrases" & Contrôler la longueur du résumé \\
+"Mets en avant les points clés" & Orienter le modèle vers l'essentiel \\
+"Reste objectif et fidèle" & Éviter les hallucinations et les ajouts \\
+"Commence directement, sans préambule" & Éviter les formules d'introduction parasites \\
+"N'utilise pas de guillemets" & Réponse propre et directement exploitable \\
+\hline
+\end{tabular}
+\caption{Explication des instructions du prompt}
+\label{tab:prompt_instructions}
+\end{table}
+% ============================================================
+% 4.5.3 CODE DU MODULE DE RÉSUMÉ
+% ============================================================
+
+\subsubsection{Code du module de résumé automatique}
+
+Le module de résumé est implémenté dans le fichier \texttt{resume\_llama.py}. Ce fichier contient la logique d'appel au modèle \textbf{Llama 3.2:3b} via l'API Ollama.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{pics/resume1.png}
+    \caption{Extrait du code du module de résumé automatique}
+    \label{fig:resume_code1_préparation du contenu et construction du prompt}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{pics/resume2.png}
+    \caption{Extrait du code du module de résumé automatique}
+    \label{fig:resume_code2_préparation du contenu et construction du prompt}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{pics/resume3.png}
+    \caption{Extrait du code du module de résumé automatique}
+    \label{fig:resume_code_appel à Ollama et traitement de la réponse}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{pics/resume4.png}
+    \caption{Extrait du code du module de résumé automatique}
+    \label{fig:resume_code_Nettoyage du résumé généré}
+\end{figure}
+
+Comme l'illustre la figure, le code définit la fonction \texttt{resumer\_article()} qui :
+
+\begin{enumerate} [label=$\bullet$, leftmargin=1.5cm]
+    \item Construit un prompt personnalisé pour chaque article
+    \item Envoie le prompt au modèle Llama 3.2:3b via Ollama
+    \item Récupère et nettoie le résumé généré
+\end{enumerate}
+
+% ============================================================
+% 4.5.4 SCHÉMA DU PROCESSUS DE RÉSUMÉ
+% ============================================================
+
+\subsubsection{Schéma du processus de résumé automatique}
+
+Le schéma ci-dessous illustre le processus complet du résumé automatique, en mettant en évidence le rôle de l'IA.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{pics/phil.png}
+    \caption{Processus de résumé automatique avec IA}
+    \label{fig:resume_schema}
+\end{figure}
+
+Le processus se déroule en trois étapes principales :
+
+\begin{itemize} [label=$\bullet$, leftmargin=1.5cm]
+    \item \textbf{Étape 1 : Préparation du prompt} — Construction de la requête envoyée au modèle à partir des informations de l'article.
+    \item \textbf{Étape 2 : Appel au modèle Llama 3.2:3b} — Génération automatique du résumé à partir du contenu fourni.
+    \item \textbf{Étape 3 : Récupération du résumé} — Nettoyage et stockage du résultat généré.
+\end{itemize}
+
+% ============================================================
+% 4.5.5 EXEMPLE DE RÉSUMÉ GÉNÉRÉ
+% ============================================================
+
+\subsubsection{Exemple de résumé généré}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{3.5cm}|p{8.5cm}|}
+\hline
+\textbf{Élément} & \textbf{Contenu} \\
+\hline
+Titre original & Nouvelles variétés de blé tendre résistantes à la sécheresse obtenues par l'INRA Maroc \\
+\hline
+Contenu original & L'Institut National de la Recherche Agronomique du Maroc a récemment annoncé l'obtention de nouvelles variétés de blé tendre résistantes à la sécheresse. Ces variétés, développées après 10 ans de recherche par les équipes de l'INRA, pourraient augmenter les rendements de 20\% dans les zones arides du pays. Ce travail s'inscrit dans le cadre de la stratégie nationale de sécurité alimentaire et de adaptation aux changements climatiques. \\
+\hline
+\textbf{Résumé généré par Llama 3.2:3b} & \textbf{Nouvelles variétés de blé tendre résistantes à la sécheresse obtenues par l'INRA Maroc après 10 ans de recherche. Ces variétés permettent d'augmenter les rendements de 20\% dans les zones arides et s'inscrivent dans la stratégie nationale de sécurité alimentaire et d'adaptation au changement climatique.} \\
+\hline
+\end{tabular}
+\caption{Exemple de résumé généré par le modèle Llama 3.2:3b}
+\label{tab:exemple_resume}
+\end{table}
+
+% ============================================================
+% 4.6 MODULE DE RECOMMANDATION
+% ============================================================
+
+\subsection{Module de recommandation}
+
+\subsubsection{Objectif du module}
+
+Le module de recommandation a pour objectif d'attribuer un score de pertinence à chaque article pour faciliter leur classement et leur priorisation. Ce score permet aux utilisateurs d'identifier rapidement les articles les plus importants.
+
+\subsubsection{Méthode de calcul du score}
+
+La recommandation repose sur un calcul de score basé sur la présence de mots-clés dans le titre et le résumé de l'article.
+
+\begin{center}
+    \fcolorbox{gray}{lightgray}{\parbox{0.8\textwidth}{
+        \centering
+\textbf{Score = (nb de mots-clés dans le titre × 10) + (nb de mots-clés dans le résumé × 3) + bonus de récence (+5 si < 7 jours, +3 si < 30 jours)}    }}
+\end{center}
+
+Le titre est pondéré à 10 points contre 3 pour les mots-clés du résumé, car il est généralement plus représentatif du contenu de l'article.
+
+\subsubsection{Code du module de recommandation}
+
+Le module est implémenté dans le fichier \texttt{recommandation.py}.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{pics/coderecommenadtion.png}
+    \caption{Code du module de recommandation}
+    \label{fig:recommendation_code}
+\end{figure}
+
+\subsubsection{Schéma du processus de recommandation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{pics/shemarecommendation.png}
+    \caption{Processus de recommandation et de classement}
+    \label{fig:recommandation_schema}
+\end{figure}
+
+Le processus se déroule en deux étapes principales :
+
+\begin{enumerate} [label=$\bullet$, leftmargin=1.5cm]
+    \item \textbf{Calcul du score} : Pour chaque article, le nombre de mots-clés dans le titre (×2) et dans le résumé est compté.
+    \item \textbf{Classement} : Les articles sont triés par score décroissant.
+\end{enumerate}
+
+\subsubsection{Résultats du classement}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{1.5cm}|p{5cm}|p{2.5cm}|}
+\hline
+\textbf{Rang} & \textbf{Titre de l'article} & \textbf{Score} \\
+\hline
+1 & Congrès International des oasis et du Palmier Dattier 2025 & 73 \\
+\hline
+2 & La recherche agronomique levier de la résilience de l'agriculture marocaine & 73 \\
+\hline
+3 & Catalogue des critères de qualité de la poudre et de l'huile des noyaux des dattes & 56 \\
+\hline
+4 & Influence of Household Characteristics on Food Security Status (Kilifi, Kenya) & 47 \\
+\hline
+5 & Influence of Water Management Structures on Household Food Security Status (Kilifi, Kenya) & 47 \\
+\hline
+\end{tabular}
+\caption{Classement des articles par score de pertinence}
+\label{tab:classement_articles}
+\end{table}
+% ============================================================
+% 4.7 MODULE DE DIFFUSION
+% ============================================================
+
+\subsection{Module de diffusion}
+
+\subsubsection{Objectif du module}
+
+Le module de diffusion a pour objectif de générer un rapport HTML à partir des articles traités et de mettre à disposition les résultats via une interface web. Ce rapport est destiné aux utilisateurs finaux et présente les articles classés par pertinence.
+
+\subsubsection{Exécution du pipeline}
+
+Après avoir exécuté le pipeline complet via la commande suivante, l'ensemble des étapes est affiché dans le terminal :
+
+\begin{center}
+    \fcolorbox{gray}{lightgray}{\parbox{0.7\textwidth}{
+        \texttt{py agent\_veille.py}
+    }}
+\end{center}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{pics/ex1 (2).png}
+    \caption{Exécution du pipeline de veille (partie 1)}
+    \label{fig:terminal1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{pics/ex3.png}
+    \caption{Exécution du pipeline de veille (partie 2)}
+    \label{fig:terminal2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{pics/ex2.png}
+    \caption{Exécution du pipeline de veille (partie 3)}
+    \label{fig:terminal3}
+\end{figure}
+
+\subsubsection{Rapport HTML généré}
+
+Le rapport HTML est généré automatiquement à la fin de l'exécution du pipeline et sauvegardé dans le dossier \texttt{rapports/}. Pour l'ouvrir :
+
+\begin{center}
+    \fcolorbox{gray}{lightgray}{\parbox{0.7\textwidth}{
+        \texttt{start rapports/rapport\_2026-12-16\_09-27-34.html}
+    }}
+\end{center}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{pics/rapport.png}
+    \caption{Rapport HTML généré par le module de diffusion}
+    \label{fig:rapport_html}
+\end{figure}
+
+\subsubsection{Interface utilisateur publique}
+
+Pour lancer le serveur Flask et accéder à l'interface utilisateur :
+
+\begin{center}
+    \fcolorbox{gray}{lightgray}{\parbox{0.7\textwidth}{
+        \texttt{py agent\_api.py}
+    }}
+\end{center}
+
+L'interface est ensuite accessible à l'adresse :
+
+\begin{center}
+    \fcolorbox{gray}{lightgray}{\parbox{0.4\textwidth}{
+        \texttt{http://127.0.0.1:5000/index.html}
+    }}
+\end{center}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{pics/user1.png}
+    \caption{Interface utilisateur publique}
+    \label{fig:interface_user1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{pics/user2.png}
+    \caption{Interface utilisateur publique}
+    \label{fig:interface_user2}
+\end{figure}
+
+
+L'interface présente :
+
+\begin{itemize}[label=$\bullet$, leftmargin=1.5cm]
+  \item La liste des articles triés par score de pertinence.
+\item Les résumés générés automatiquement par Llama 3.2:3b.
+\item Les liens vers les articles sources.
+\end{itemize}
+\subsubsection{Interface d'administration}
+
+L'interface d'administration est accessible via le serveur \textbf{Flask} à l'adresse suivante :
+
+\begin{center}
+    \fcolorbox{gray}{lightgray}{\parbox{0.4\textwidth}{
+        \texttt{http://127.0.0.1:5000/admin}
+    }}
+\end{center}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{pics/admin1.png}
+    \caption{Interface d'administration - Page de connexion}
+    \label{fig:interface_admin_login}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{pics/admin2.png}
+    \caption{Interface d'administration - Accueil}
+    \label{fig:interface_admin_accueil}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{pics/admin3.png}
+    \caption{Interface d'administration - Tableau de bord}
+    \label{fig:interface_admin_dashboard}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{pics/adminP.png}
+    \caption{Interface d'administration - Tableau de bord}
+    \label{fig:interface_admin_dashboard}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{pics/admin4.png}
+    \caption{Interface d'administration - Logs}
+    \label{fig:interface_admin_logs}
+\end{figure}
+
+Les fonctionnalités de l'administration sont les suivantes :
+
+\begin{itemize}[label=$\bullet$, leftmargin=1.5cm]
+    \item Gestion des sources documentaires.
+    \item Lancement manuel du pipeline de veille.
+    \item Tableau de bord des statistiques (nombre d'articles, sources, etc.).
+    \item Visualisation des logs pour le suivi des exécutions.
+\end{itemize}
+
+\subsubsection{Résultats du module}
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{4cm}|p{3cm}|}
+\hline
+\textbf{Métrique} & \textbf{Valeur} \\
+\hline
+Sources actives & 2 (sur 3 configurées) \\
+Articles collectés & 18 \\
+Articles filtrés & 16 \\
+Résumés générés & 16 \\
+Formats de diffusion & HTML + JSON \\
+Interfaces disponibles & 2 (User + Admin) \\
+\hline
+\end{tabular}
+\caption{Résultats du module de diffusion}
+\label{tab:resultats_diffusion}
+\end{table}
+% ============================================================
+% 4.8 MODULE RAG ET CHATBOT
+% ============================================================
+
+\subsection{Module RAG et Chatbot}
+
+\subsubsection{Introduction}
+
+Le module RAG \textbf{(Retrieval-Augmented Generation)} permet aux utilisateurs d'interagir avec le système via un chatbot intelligent. Il utilise la technique RAG qui combine une recherche sémantique dans ChromaDB avec un modèle de langage \textbf{(Phi)} pour générer des réponses précises et sourcées. Contrairement aux résumés générés par Llama 3.2:3b, les réponses du chatbot sont produites en temps réel à partir des articles indexés.
+\noindent
+\textbf{Utilité du module :}
+
+\begin{itemize}[label=$\bullet$, leftmargin=1.5cm]
+    \item Permettre aux utilisateurs de poser des questions en langage naturel.
+    \item Trouver les articles les plus pertinents dans la base documentaire.
+    \item Générer des réponses claires et précises avec les sources citées.
+    \item Faciliter l'accès à l'information sans avoir à parcourir tous les articles.
+\end{itemize}
+
+\subsubsection{Principe du RAG}
+
+Le RAG (Retrieval-Augmented Generation) est une technique d'intelligence artificielle qui combine deux phases clés :
+
+\begin{enumerate}[label=$\bullet$, leftmargin=1.5cm]
+    \item \textbf{Recherche (Retrieval)} : Trouver les informations pertinentes dans une base de données vectorielle.
+    \item \textbf{Génération (Generation)} : Produire une réponse fluide et précise avec ces informations.
+\end{enumerate}
+\begin{center}
+    \fcolorbox{gray}{lightgray}{\parbox{\textwidth}{
+        \texttt{\textbf{RAG = Recherche (Retrieval) + Génération (Generation)}}
+    }}
+\end{center}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{pics/RAGCHATBOTT.png}
+    \caption{Processus RAG détaillé du chatbot}
+    \label{fig:rag_schema_pur}
+\end{figure}
+
+\subsubsection{Architecture technique}
+
+Le module RAG repose sur trois composants principaux :
+
+\begin{itemize}[label=$\bullet$, leftmargin=1.5cm]
+    \item \textbf{Sentence-BERT (all-MiniLM-L6-v2)} : Transforme le texte en vecteurs (embeddings) pour la recherche sémantique.
+    \item \textbf{ChromaDB} : Base de données vectorielle pour stocker et rechercher les embeddings des articles.
+    \item \textbf{Phi (Ollama)} : Modèle de langage pour la génération de réponses en langage naturel du Chatbot.
+\end{itemize}
+
+\subsubsection{Indexation des articles dans ChromaDB}
+
+Pour que le chatbot puisse effectuer des recherches sémantiques, les articles doivent être indexés dans ChromaDB.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{pics/indexationartciles.png}
+    \caption{Extrait du code du chatbot (partie 1)}
+    \label{fig:code_chatbot1}
+\end{figure}
+
+\subsubsection{Code du chatbot}
+
+Le chatbot est implémenté dans le fichier \textbf{\texttt{chatbot.py}}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{pics/chat.png}
+    \caption{Extrait du code du chatbot (partie 1)}
+    \label{fig:code_chatbot2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{pics/chat2.png}
+    \caption{Extrait du code du chatbot (partie 2)}
+    \label{fig:code_chatbot3}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{pics/chat3.png}
+    \caption{Extrait du code du chatbot (partie 3)}
+    \label{fig:code_chatbot4}
+\end{figure}
+
+\noindent
+\textbf{Fonctionnement du code :}
+
+\begin{enumerate}[label=$\bullet$, leftmargin=1.5cm]
+   \item \textbf{Initialisation} : Chargement des modèles (Sentence-BERT, ChromaDB, Phi pour le chatbot).
+    \item \textbf{Indexation} : Transformation des articles en vecteurs et stockage dans ChromaDB.
+    \item \textbf{Recherche} : Transformation de la question en vecteur et comparaison avec les articles indexés.
+    \item \textbf{Prompt} : Construction d'un prompt structuré avec les articles trouvés.
+    \item \textbf{Génération} : Appel au modèle Phi via Ollama pour générer la réponse.
+\end{enumerate}
+
+\subsubsection{Démonstration du chatbot}
+
+Le chatbot est accessible via l'interface utilisateur à l'adresse suivante :
+
+\begin{center}
+    \fcolorbox{gray}{lightgray}{\parbox{0.4\textwidth}{
+        \texttt{http://127.0.0.1:5000}
+    }}
+\end{center}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{pics/chatnv.png}
+    \caption{Démonstration du chatbot en action}
+    \label{fig:chatbot_demo}
+\end{figure}
+
+
+\textbf{Le module RAG et Chatbot démontre l'intégration réussie de l'IA dans le système de veille documentaire. Grâce à la combinaison de Sentence-BERT pour les embeddings, ChromaDB pour la recherche sémantique et Phi pour la génération de réponses, le chatbot offre une interaction fluide et pertinente avec les données collectées. Les utilisateurs peuvent ainsi poser des questions en langage naturel et obtenir des réponses précises, sourcées et vérifiables.}

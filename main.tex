@@ -1,0 +1,521 @@
+\documentclass{RapportEnsias}
+
+% include packages here
+\usepackage{geometry}
+\usepackage{lipsum}
+\usepackage{minted}
+\usepackage[french]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{float}
+% \usepackage[inner=2.5cm,outer=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}
+\geometry{inner=2.5cm,outer=2.5cm,top=2.5cm,bottom=3.5cm}
+\usepackage{soul}
+\usepackage{parskip}
+\usepackage{ragged2e}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{color}
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    showstringspaces=false
+}
+
+
+\definecolor{bg}{rgb}{0.95,0.95,0.95}
+
+% Configuration
+\setlength{\parindent}{0.5cm}
+\setlist{leftmargin=*}
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{4}
+\renewcommand{\theparagraph}{\thesubsubsection.\arabic{paragraph}}
+
+% Informations du rapport (pour la page de garde ENSIAS)
+\titre{Agent intelligent de veille documentaire scientifique}
+\sujet{\textbf{Projet de stage} \\ Projet de Fin d'Année (PFA) \\ 1re année}
+\enseignante{Mr. Zakaria ELGHADIR   Mr.AlaaEddine MEKKAOUI}
+\eleves{Élève ingénieure Salma ABBA}
+\jury{Pr. Mohamed Essaaidi \\ Pr. Abderrahman Kriouile}
+\annee{Soutenue le 23/12/2026}
+\justifying
+\begin{document}
+
+% ===================================================================
+% PAGE DE GARDE (via classe RapportEnsias)
+% ===================================================================
+\fairemarges
+\fairepagedegarde
+
+% --- CONFIGURATION DES EN-TÊTES DYNAMIQUES ---
+\pagestyle{fancy}
+\fancyhf{} % Nettoie les styles par défaut
+\fancyhead[R]{\textit{\leftmark}} % Affiche le nom de la section (chapitre) active à droite en italique
+\fancyfoot[C]{\thepage} % Affiche le numéro de page au centre en bas
+\renewcommand{\headrulewidth}{0.5pt} % Fine ligne de séparation de 0.5pt sous l'en-tête
+
+
+% ===================================================================
+% DÉDICACE
+% ===================================================================
+\newpage
+\thispagestyle{empty}
+\addcontentsline{toc}{section}{Dédicace}
+
+\begin{center}
+    \vspace*{2cm}
+    {\Huge \textbf{Dédicace}}
+    \vspace{1.5cm}
+\end{center}
+
+\begin{center}
+    \textit{« Derrière chaque réussite, il y a des êtres silencieux}\\
+    \textit{qui ont cru, soutenu et prié, sans jamais rien demander en retour. »}
+\end{center}
+
+\vspace{0.6cm}
+
+\begin{center}
+    {\textit{\textbf{À ma chère famille…}}}
+\end{center}
+
+\vspace{0.2cm}
+
+\begin{center}
+    À ma \textbf{mère}, source de tendresse et de dévouement sans limites, et à
+    mon \textbf{père}, pilier de force et de sagesse. Aucun mot ne sera jamais à
+    la hauteur de ce que vous méritez. Vos prières ont été mon bouclier, votre
+    amour ma certitude. Ce travail est le fruit de vos sacrifices autant que de
+    mes nuits. Je vous aime.
+\end{center}
+
+\vspace{0.3cm}
+
+\begin{center}
+    {\textit{\textbf{À mes frères et sœurs…}}}
+\end{center}
+
+\vspace{0.2cm}
+
+\begin{center}
+    Mes premiers complices, pour votre présence chaleureuse, vos encouragements
+    sincères et la joie que vous apportez chaque jour dans ma vie. Vous êtes
+    mon refuge et ma force.
+\end{center}
+
+\vspace{0.3cm}
+
+\begin{center}
+    {\textit{\textbf{À moi-même, Salma…}}}
+\end{center}
+
+\vspace{0.2cm}
+
+\begin{center}
+    Pour les longues heures de travail, la patience et la persévérance qui ont
+    rendu cette aventure plus belle. Chaque doute surmonté et chaque victoire
+    célébrée resteront gravés.
+\end{center}
+
+\vspace{0.3cm}
+
+\begin{center}
+    {\textit{\textbf{À toutes les personnes qui m'ont soutenue…}}}
+\end{center}
+
+\vspace{0.2cm}
+
+\begin{center}
+    Psychologiquement et moralement tout au long de ce projet, merci pour votre
+    présence et votre soutien indéfectible.
+\end{center}
+
+\vspace{0.3cm}
+
+\begin{center}
+    Cette aventure était chargée d'ambition, de doutes, de larmes et de joie.
+    Elle restera gravée dans mon cœur pour toujours. Merci à vous tous d'en
+    avoir fait partie.
+\end{center}
+
+\vspace{0.5cm}
+
+\begin{center}
+    \textit{Je vous dédie ce travail avec tout mon amour et ma gratitude.}
+\end{center}
+
+\newpage
+
+% ===================================================================
+% REMERCIEMENTS
+% ===================================================================
+\newpage
+\thispagestyle{empty}
+
+% ===== AJOUTER DANS LA TABLE DES MATIÈRES =====
+\addcontentsline{toc}{section}{Remerciements}
+
+\begin{center}
+    \vspace*{2cm}
+    {\Huge \textbf{Remerciements}}
+    \vspace{1cm}
+\end{center}
+
+Au terme de ce travail, il nous est agréable d'exprimer notre sincère gratitude
+envers toutes les personnes qui ont contribué, de près ou de loin, à son
+aboutissement.
+
+\vspace{0.3cm}
+
+Je remercie avant tout \textbf{Allah} pour la force, la patience et la
+sérénité qu'Il nous a accordées tout au long de ce processus.
+
+\vspace{0.3cm}
+
+Nous tenons à remercier tout particulièrement \textbf{Monsieur Zakaria ELGHADIR}
+et \textbf{Monsieur AlaaEddine MEKKAOUI}, nos encadrants externes, pour leur
+disponibilité, leurs conseils avisés, leur rigueur et leur accompagnement
+bienveillant tout au long de ce projet fédérateur. Leurs orientations ont été
+d'une aide précieuse.
+
+\vspace{0.3cm}
+
+Nous adressons également nos remerciements aux \textbf{membres du jury}, qui ont
+accepté d'évaluer ce travail et de lui accorder leur attention. Leur présence
+est un honneur.
+
+\vspace{0.3cm}
+
+Nous remercions aussi l'ensemble des \textbf{professeurs} qui nous ont accompagnés
+durant notre formation. Chaque réponse, même brève, chaque conseil, même
+succinct, a eu son importance et a contribué à notre progression.
+
+\vspace{0.3cm}
+
+Enfin, notre gratitude va à toutes les personnes qui ont cru en nous et qui nous
+ont encouragés à aller jusqu'au bout. Ce travail est aussi le vôtre.
+
+\vspace{0.3cm}
+
+\textit{Merci infiniment.}
+
+\newpage
+
+
+% ===================================================================
+% RÉSUMÉ
+% ===================================================================
+
+\include{liminiares/resume.tex}
+
+% ===================================================================
+% ABSTRACT
+% ===================================================================
+\include{liminiares/abstract.tex}
+
+% ===================================================================
+% TABLE DES MATIÈRES
+% ===================================================================
+\tabledematieres
+
+
+
+% ===================================================================
+% LISTE DES FIGURES
+% ===================================================================
+{
+\renewcommand{\listfigurename}{}  % ← Vide le titre automatique
+\begin{center}
+    {\Huge \textbf{Table des figures}}
+    \vspace{0.5cm}
+\end{center}
+\listoffigures
+}
+\newpage
+
+% ===================================================================
+% LISTE DES TABLES
+% ===================================================================
+{
+\renewcommand{\listtablename}{}  % Vide le titre automatique
+\begin{center}
+    {\Huge \textbf{Liste des tables}}
+    \vspace{0.5cm}
+\end{center}
+\listoftables
+}
+\newpage
+
+% ===================================================================
+% INTRODUCTION GÉNÉRALE
+% ===================================================================
+
+\newpage
+\thispagestyle{empty}
+
+% ===== AJOUTER DANS LA TABLE DES MATIÈRES =====
+\addcontentsline{toc}{section}{Introduction générale}
+
+\begin{center}
+    \vspace*{2cm}
+    {\Huge \textbf{Introduction générale}}
+    \vspace{1cm}
+\end{center}
+
+La veille documentaire occupe une place centrale dans le travail des chercheurs : c'est elle qui permet de suivre les avancées d'un domaine et de ne pas passer à côté des publications qui comptent. Mais avec la multiplication des sources scientifiques disponibles aujourd'hui (HAL, arXiv, INRA, PubMed, pour ne citer qu'elles), cette veille est devenue un exercice long et fastidieux. Chaque plateforme a ses propres codes d'accès et son propre fonctionnement, ce qui complique sérieusement toute tentative de suivi centralisé. Au centre de documentation de l'IAV Hassan II, cette veille reste encore aujourd'hui effectuée à la main, par le personnel comme par les chercheurs eux-mêmes. Une méthode qui coûte du temps et qui inévitablement, laisse passer certaines publications ou accuse du retard.
+
+\vspace{0.3cm}
+
+C'est dans ce contexte que s'inscrit notre projet : concevoir un agent intelligent de veille documentaire scientifique capable de collecter automatiquement les nouvelles publications, de les trier selon leur pertinence thématique, d'en produire des fiches de lecture synthétiques, puis de diffuser ces informations de manière régulière et proactive. L'idée n'est pas de remplacer les bornes tactiles déjà en place, qui permettent une consultation manuelle et exploratoire des sources, mais de les compléter en y ajoutant une couche d'automatisation et d'intelligence.
+
+\vspace{0.3cm}
+
+Pour ce prototype, nous avons choisi de nous concentrer dans un premier temps sur les ressources institutionnelles marocaines (INRA Maroc), dont l'accès libre via le site web facilite grandement la collecte par web scraping, tout en pensant l'architecture de façon à pouvoir l'étendre par la suite à HAL et arXiv, accessibles via API (HAL) et flux Atom (arXiv). Ce choix nous a permis de construire et de maîtriser un pipeline complet, de bout en bout, avant d'envisager une montée en généralité.
+
+\vspace{0.3cm}
+
+Ce rapport s'organise en quatre chapitres.
+
+\vspace{0.2cm}
+
+Le \textbf{premier chapitre} revient sur le contexte de la veille documentaire dans les institutions de recherche : la diversité des sources, les différents modes d'accès et les limites propres à une veille réalisée manuellement. On y trouve aussi la problématique qui a motivé ce stage, ses objectifs, et la manière dont ce projet se positionne par rapport aux solutions existantes.
+
+\vspace{0.2cm}
+
+Le \textbf{deuxième chapitre} dresse un état de l'art des notions et technologies mobilisées : traitement automatique du langage (NLP), grands modèles de langage (LLM), embeddings, similarité sémantique, et RAG (Retrieval-Augmented Generation). On y aborde également les sources documentaires visées, leurs modalités d'accès et les contraintes légales qui s'y rattachent.
+
+\vspace{0.2cm}
+
+Le \textbf{troisième chapitre} porte sur la conception et l'architecture du système : les spécifications fonctionnelles (F1 à F6), le pipeline en quatre phases, les choix technologiques et leurs justifications, ainsi que le modèle de données adopté.
+
+\vspace{0.2cm}
+
+Le \textbf{quatrième chapitre} décrit la mise en œuvre concrète du prototype, module par module : la collecte par web scraping, le filtrage par mots-clés, le système de recommandation par score, la génération du rapport HTML, et enfin l'intégration du chatbot RAG permettant d'interroger les articles.
+
+\vspace{0.2cm}
+
+Enfin, la \textbf{conclusion} revient sur les résultats obtenus, discute des limites du prototype (sources encore restreintes, absence de classification par LLM, pas de diffusion par email) et propose des pistes d'amélioration pour enrichir et pérenniser le système.
+
+\newpage
+
+% ===================================================================
+% LISTE DES ABRÉVIATIONS
+% ===================================================================
+\newpage
+\thispagestyle{empty}
+
+\begin{center}
+    {\Huge \textbf{Liste des abréviations}}
+    \vspace{1cm}
+\end{center}
+\addcontentsline{toc}{section}{Liste des abréviations}
+
+\begin{tabular}{p{3cm}p{10cm}}
+\textbf{API} & Application Programming Interface \\
+\textbf{CLI} & Command Line Interface \\
+\textbf{CORS} & Cross-Origin Resource Sharing \\
+\textbf{CSV} & Comma-Separated Values \\
+\textbf{GPU} & Graphics Processing Unit \\
+\textbf{HTML} & HyperText Markup Language \\
+\textbf{HTTP} & HyperText Transfer Protocol \\
+\textbf{IA} & Intelligence Artificielle \\
+\textbf{IAV} & Institut Agronomique et Vétérinaire Hassan II \\
+\textbf{INRA} & Institut National de la Recherche Agronomique \\
+\textbf{JSON} & JavaScript Object Notation \\
+\textbf{LLM} & Large Language Model \\
+\textbf{NLP} & Natural Language Processing \\
+\textbf{PDF} & Portable Document Format \\
+\textbf{PHP} & Hypertext Preprocessor \\
+\textbf{RAG} & Retrieval-Augmented Generation \\
+\textbf{REST} & Representational State Transfer \\
+\textbf{RSS} & Really Simple Syndication \\
+\textbf{SQL} & Structured Query Language \\
+\textbf{SSL} & Secure Sockets Layer \\
+\textbf{URL} & Uniform Resource Locator \\
+\textbf{XML} & eXtensible Markup Language \\
+\end{tabular}
+\newpage
+
+
+
+
+
+% ===================================================================
+% CHAPITRE 1 - TITRE
+% ===================================================================
+
+\include{chapitres/chapitre1}
+
+% ===================================================================
+% CHAPITRE 2 - TITRE
+% ===================================================================
+
+\include{chapitres/chapitre2}
+
+% ===================================================================
+% CHAPITRE 3 - TITRE
+% ===================================================================
+
+\include{chapitres/chapitre3}
+
+% ===================================================================
+% CHAPITRE 4 - TITRE
+% ===================================================================
+
+\include{chapitres/chapitre4}
+
+
+% ===================================================================
+% SECTION 6 : CONCLUSION 
+% ===================================================================
+\newpage
+\thispagestyle{empty}
+
+\addcontentsline{toc}{section}{Conclusion générale}
+
+\begin{center}
+    {\Huge \textbf{Conclusion générale}}
+    \vspace{1cm}
+\end{center}
+
+\noindent
+Ce projet de stage avait pour objectif la conception et le développement d'un prototype d'agent intelligent de veille documentaire, destiné à automatiser la collecte, le filtrage, l'analyse et la diffusion d'articles scientifiques dans les domaines agronomique et vétérinaire. Les objectifs principaux ont été atteints (collecte, filtrage, résumé, recommandation, diffusion, chatbot RAG), tandis que l'intégration de sources supplémentaires (FAO/AGRIS, CABI Digital Library) reste une perspective pour une version ultérieure.
+
+\vspace{0.3cm}
+
+\noindent
+Le prototype développé repose sur une architecture modulaire, permettant une évolutivité et une maintenabilité du système. La collecte est assurée par web scraping depuis le site de l'INRA Maroc et par API REST pour HAL, en l'absence d'API publique pour l'INRA. Les articles sont ensuite filtrés par mots-clés, résumés automatiquement à l'aide du modèle \textbf{Llama 3.2:3b} exécuté localement avec \textbf{Ollama}, puis classés selon un score de pertinence calculé à partir de critères pondérés (présence de mots-clés, récence et source).
+
+\vspace{0.3cm}
+
+\noindent
+Les résultats sont diffusés sous deux formes : un rapport HTML présentant les articles classés avec leurs résumés, et une interface web interactive nommée \textbf{ClariDoc}. Cette interface permet aux utilisateurs de consulter les articles, d'interagir avec un chatbot basé sur la technique \textbf{RAG} (Retrieval-Augmented Generation), utilisant le modèle \textbf{Phi} pour générer des réponses contextualisées à partir des articles indexés dans ChromaDB, et d'administrer le système via une interface sécurisée. L'indexation sémantique des articles dans la base vectorielle \textbf{ChromaDB} garantit une recherche rapide et pertinente.
+
+\vspace{0.3cm}
+
+\noindent
+Les tests effectués ont validé le bon fonctionnement de chaque module, avec 18 articles collectés, 16 articles pertinents après filtrage (88,9\%) et une génération de résumés réussie pour l'ensemble des articles retenus. La source arXiv (flux Atom) n'a retourné aucun résultat lors des tests. Le chatbot a démontré sa capacité à répondre aux questions des utilisateurs en se basant sur les articles indexés, citant ses sources et assurant ainsi une traçabilité et une vérifiabilité des réponses.
+
+\vspace{0.3cm}
+
+\noindent
+Cependant, le prototype présente certaines limites qui ouvrent des perspectives d'amélioration :
+
+\begin{itemize}[label=$\bullet$, leftmargin=1.5cm]
+    \item \textbf{Élargissement des sources} : Ajout de connecteurs pour d'autres sources documentaires envisagées (FAO/AGRIS via API, CABI Digital Library, flux RSS de CIRAD et INRAE) afin d'enrichir le corpus d'articles.
+    
+    \item \textbf{Amélioration des résumés} : Récupération du contenu complet des articles pour fournir plus de contexte au modèle de langage et générer des résumés plus précis et détaillés.
+    
+    \item \textbf{Classification automatique} : Intégration d'un modèle de classification en mode zero-shot pour une sélection thématique plus fine des articles.
+    
+    \item \textbf{Diffusion automatisée} : Mise en place d'un envoi périodique du rapport par email aux chercheurs, avec une planification automatique via des tâches cron ou Windows Task Scheduler.
+    
+    \item \textbf{Sécurité et authentification} : Renforcement de l'authentification admin avec un système plus robuste (hashage du mot de passe, session utilisateur).
+    
+    \item \textbf{Interface multilingue} : Extension de l'interface pour supporter plusieurs langues (arabe, anglais) afin de toucher un public plus large.
+\end{itemize}
+
+\vspace{0.3cm}
+
+\noindent
+Ce stage a été une expérience enrichissante qui m'a permis de mettre en pratique les connaissances acquises en traitement automatique du langage, en développement logiciel et en conception d'architectures modulaires. La réalisation de ce prototype m'a également sensibilisée aux enjeux de la veille documentaire dans les institutions de recherche, et à l'importance de l'automatisation et de l'intelligence artificielle pour optimiser ces processus.
+
+\vspace{0.3cm}
+
+\noindent
+Enfin, ce projet ouvre la voie à de nombreuses extensions possibles, tant en termes de fonctionnalités que de périmètre d'application. L'architecture modulaire adoptée facilite l'intégration de nouvelles sources et de nouveaux modèles, faisant de ce prototype une base solide pour le développement d'un outil de veille documentaire complet et pérenne au sein de l'Institut Agronomique et Vétérinaire Hassan II.
+\newpage
+% ===================================================================
+% BIBLIOGRAPHIE
+% ===================================================================
+\newpage
+\thispagestyle{empty}
+
+\addcontentsline{toc}{section}{Bibliographie}
+
+\begin{center}
+    \vspace*{2cm}
+    {\Huge \textbf{Bibliographie}}
+    \vspace{1cm}
+\end{center}
+\renewcommand{\refname}{} 
+
+\noindent
+\begin{thebibliography}{99}
+\raggedright  % Pour une justification à gauche (optionnel)
+% Si vous voulez une justification complète (alignée à gauche et à droite), supprimez \raggedright
+
+% --- Nouvelle entrée pour la Figure 1 ---
+\bibitem{iav2026}
+Guide Métiers,
+\textit{IAV Rabat - Institut Agronomique et Vétérinaire Hassan II}. \\
+Disponible : \textbf{\url{https://www.guide-metiers.ma/ecole/iav-rabat-institut-agronomique-et-veterinaire-hassan-ii/}}. \\
+Consulté le 26 juillet 2026.
+\vspace{0.3cm}  % Espace entre les sources
+
+% --- Nouvelle entrée pour la Figure 2 ---
+\bibitem{bernecker2020}
+C. Bernecker,
+\textit{NLP Similarity: Use pretrained word embeddings for semantic similarity search with BERT},
+Medium, 2020. \\
+Disponible : \textbf{\url{https://christianbernecker.medium.com/nlp-similarity-use-pretrained-word-embeddings-for-semantic-similarity-search-with-bert-4beaf7b6a148}}. \\
+Consulté le 26 juillet 2026.
+\vspace{0.3cm}
+
+% --- Nouvelle entrée pour la Figure 3 ---
+\bibitem{enioka2024}
+Enioka,
+\textit{Le NLP de ses débuts à maintenant : les embeddings},
+Blog Enioka, 8 juillet 2024. \\
+Disponible : \textbf{\url{https://blog.enioka.com/2024/07/08/le-nlp-de-ses-debuts-a-maintenant-les-embeddings/}}. \\
+Consulté le 26 juillet 2026.
+\vspace{0.3cm}
+
+% --- Nouvelle entrée pour arXiv ---
+\bibitem{arxiv2026}
+arXiv,
+\textit{arXiv API — Accès aux prépublications scientifiques}. \\
+Disponible : \textbf{\url{https://arxiv.org/help/api}}. \\
+Consulté le 26 juillet 2026.
+\vspace{0.3cm}
+
+% --- Nouvelle entrée pour HAL ---
+\bibitem{hal2026}
+Centre pour la Communication Scientifique Directe (CCSD),
+\textit{HAL Archives Ouvertes — API de dépôt et de consultation}. \\
+Disponible : \textbf{\url{https://api.hal.science}}. \\
+Consulté le 26 juillet 2026.
+\vspace{0.3cm}
+
+% --- Nouvelle entrée pour GitHub ---
+\bibitem{dessein2026}
+Dessein Tech,
+\textit{Qu'est-ce que GitHub et comment fonctionne-t-il ?}. \\
+Disponible : \textbf{\url{https://dessein-tech.com/t/quest-ce-que-github-et-comment-fonctionne-t-il/671}}. \\
+Consulté le 26 juillet 2026.
+\vspace{0.3cm}
+
+% --- Nouvelle entrée pour ChromaDB ---
+\bibitem{designveloper2026}
+Designveloper,
+\textit{What is ChromaDB?}. \\
+Disponible : \textbf{\url{https://www.designveloper.com/blog/what-is-chromadb/}}. \\
+Consulté le 26 juillet 2026.
+\vspace{0.3cm}
+
+% --- Nouvelle entrée pour RAG ---
+\bibitem{elastic2026}
+Elastic,
+\textit{What is Retrieval-Augmented Generation (RAG)?}. \\
+Disponible : \textbf{\url{https://www.elastic.co/docs/solutions/search/rag}}. \\
+Consulté le 26 juillet 2026.
+
+\end{thebibliography}
+
+\end{document}

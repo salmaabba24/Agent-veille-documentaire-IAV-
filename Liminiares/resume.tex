@@ -1,0 +1,44 @@
+% ===================================================================
+% RÉSUMÉ
+% ===================================================================
+
+\newpage
+\thispagestyle{empty}
+
+\addcontentsline{toc}{section}{Résumé}
+
+\begin{center}
+    \vspace*{2cm}
+    {\Huge \textbf{Résumé}}
+    \vspace{1cm}
+\end{center}
+
+\noindent
+Notre projet consiste en la conception et le développement d'un agent intelligent de veille documentaire, destiné à automatiser la collecte, le filtrage, l'analyse et la diffusion d'articles scientifiques dans les domaines agronomique et vétérinaire. L'agent interroge des sources hétérogènes en utilisant trois modes de collecte distincts : une \textbf{API REST} pour la base HAL, le \textbf{web scraping} pour le site de l'INRA Maroc (en l'absence d'API publique), et un \textbf{flux Atom} pour arXiv (aucun résultat retourné lors des tests).
+
+\vspace{0.3cm}
+
+\noindent
+Une fois les données récupérées, elles sont normalisées selon un format commun, puis soumises à un filtrage thématique basé sur des \textbf{mots-clés prédéfinis}, permettant de ne conserver que les publications pertinentes. Chaque article retenu est enrichi par un résumé automatique généré par le modèle \textbf{Llama 3.2:3b}, exécuté localement à l'aide d'\textbf{Ollama}, et se voit attribuer un \textbf{score de pertinence} calculé à partir de critères pondérés (présence de mots-clés, récence, source).
+
+\vspace{0.3cm}
+
+\noindent
+Les articles sont ensuite indexés dans une base vectorielle \textbf{ChromaDB} après transformation en \textit{embeddings} via le modèle \texttt{all-MiniLM-L6-v2}, formant la base d'un système \textbf{RAG} (Retrieval-Augmented Generation). Ce dernier permet, via une interface web interactive, de poser des questions en langage naturel : le système recherche alors les articles les plus similaires sémantiquement et génère une réponse contextualisée à l'aide du modèle \textbf{Phi}, en citant ses sources.
+
+\vspace{0.3cm}
+
+\noindent
+Par ailleurs, un \textbf{chatbot intelligent} a été intégré à l'interface, permettant aux chercheurs d'interagir directement avec le système en posant des questions spécifiques sur les articles collectés. Ce chatbot utilise le mécanisme \textbf{RAG} et le modèle \textbf{Phi} pour fournir des réponses basées sur le contenu des articles indexés, et propose également des liens vers les sources originales pour une consultation approfondie.
+
+\vspace{0.3cm}
+
+\noindent
+Les résultats sont également disponibles sous forme de \textbf{rapport HTML} et peuvent être exportés pour une consultation ultérieure. L'ensemble du pipeline est orchestré par un script Python modulaire, avec une architecture pensée pour être évolutive et intégrable à terme sur une plateforme institutionnelle.
+
+\vspace{0.5cm}
+
+\noindent
+\textbf{Mots-clés :} Agent intelligent, veille documentaire, web scraping, API REST, flux RSS, NLP, LLM, Llama 3.2:3b, Phi, embeddings, base vectorielle, ChromaDB, RAG, chatbot, sources hétérogènes.
+
+\newpage

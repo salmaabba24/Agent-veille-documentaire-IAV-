@@ -1,0 +1,553 @@
+\noindent
+{\Large \textbf{Chapitre 2 : }}
+
+\vspace{0.5cm}
+
+\noindent
+{\Large \textbf{État de l'art}}
+
+\vspace{1cm}
+
+% ===================================================================
+% SOMMAIRE DU CHAPITRE 2
+% ===================================================================
+
+\begin{center}
+    \textbf{SOMMAIRE}
+
+    \vspace{0.1cm}
+    \rule{\linewidth}{0.5pt}
+
+    \begin{enumerate}[label=\textbf{\arabic*}.]
+        \item \textbf{Notions fondamentales}
+        \begin{enumerate}[label=\arabic*.,leftmargin=2em]
+            \item Traitement Automatique du Langage (NLP)
+            \item Grands modèles de langage (LLM)
+            \begin{enumerate}[label=\arabic*.,leftmargin=2em]
+                \item Classification zero-shot
+                \item Choix du LLM : Phi
+            \end{enumerate}
+            \item Embeddings et similarité sémantique
+            \begin{enumerate}[label=\arabic*.,leftmargin=2em]
+                \item Définition et fonctionnement des embeddings
+                \item Similarité sémantique et similarité cosinus
+                \item Application dans notre projet
+            \end{enumerate}
+            \item RAG (Retrieval-Augmented Generation)
+            \begin{enumerate}[label=\arabic*.,leftmargin=2em]
+                \item Approches pour les chatbots : if-else, fine-tuning et RAG
+            \end{enumerate}
+            \item API, flux RSS et web scraping
+        \end{enumerate}
+    \end{enumerate}
+
+    \rule{\linewidth}{0.5pt}
+\end{center}
+
+\newpage
+
+% ===================================================================
+% CHAPITRE 2 : ÉTAT DE L'ART
+% ===================================================================
+
+\section{État de l'art}
+
+% ===================================================================
+% 2.1 INTRODUCTION DU CHAPITRE
+% ===================================================================
+
+\subsection*{\textit{Introduction :}}
+\addcontentsline{toc}{subsection}{Introduction du chapitre 2}
+\begin{itshape}
+\noindent
+Ce chapitre présente les concepts fondamentaux et les technologies mobilisées dans le cadre de ce projet. Il aborde dans un premier temps les notions de base du traitement automatique du langage (NLP), qui constituent le socle technique de notre agent de veille documentaire. Il détaille ensuite les grands modèles de langage (LLM), leurs caractéristiques et leur utilisation dans notre projet, notamment à travers les modèles Llama 3.2:3b et Phi, employés respectivement pour la génération automatique des résumés et pour le chatbot RAG. La classification zero-shot est également présentée comme une approche envisageable pour améliorer le filtrage thématique dans une évolution future du système. Il présente également les embeddings et la similarité sémantique, qui permettent la recherche d'information par le sens plutôt que par les mots-clés. Il introduit le RAG (Retrieval-Augmented Generation), une technique clé qui combine recherche et génération pour alimenter notre chatbot, en justifiant ce choix par rapport aux alternatives (if-else et fine-tuning). Enfin, il décrit les trois méthodes de collecte de données (API, flux RSS et web scraping) utilisées pour interroger les sources documentaires hétérogènes. Ces concepts sont essentiels pour comprendre le fonctionnement des différentes briques du système, notamment le filtrage thématique, l'indexation sémantique, le chatbot RAG et la collecte automatisée.
+\end{itshape}
+
+% ===================================================================
+% 2.2 NOTIONS FONDAMENTALES
+% ===================================================================
+
+\subsection{Notions fondamentales}
+
+% ===================================================================
+% 2.2.1 TRAITEMENT AUTOMATIQUE DU LANGAGE (NLP)
+% ===================================================================
+
+\subsubsection{Traitement Automatique du Langage (NLP)}
+
+Le Traitement Automatique du Langage Naturel (NLP) est une discipline de l'intelligence artificielle qui vise à permettre aux machines de comprendre, d'analyser et de générer le langage humain. Situé à l'interface entre l'informatique, la linguistique et l'apprentissage profond, le NLP transforme des données textuelles non structurées en informations exploitables, ouvrant la voie à des applications variées telles que les moteurs de recherche, les assistants vocaux ou les systèmes de recommandation.
+
+\vspace{0.3cm}
+
+Le NLP repose sur deux volets complémentaires : la \textbf{compréhension du langage naturel (NLU)}, qui extrait le sens, les intentions et les entités d'un énoncé, et la \textbf{génération de langage naturel (NLG)}, qui produit des textes cohérents à partir d'instructions ou de données. Ces capacités sont aujourd'hui combinées au sein des grands modèles de langage (LLM), dont les performances reposent sur des architectures profondes et des mécanismes d'attention permettant de capturer les dépendances contextuelles à longue distance.
+
+\vspace{0.3cm}
+
+Les principales tâches du NLP incluent la \textbf{tokenisation}, qui découpe le texte en unités élémentaires, la \textbf{normalisation}, qui harmonise les données, et la transformation en \textbf{embeddings}, qui convertit le texte en vecteurs numériques. Ces représentations vectorielles, obtenues via des modèles comme \texttt{all-MiniLM-L6-v2}, permettent de mesurer la similarité sémantique entre textes, facilitant ainsi la recherche d'information, la classification et la génération de contenu \cite{bernecker2020}. Le NLP s'appuie également sur des techniques avancées telles que le \textit{transfer learning}, qui consiste à adapter un modèle pré-entraîné à une tâche spécifique avec un jeu de données restreint, réduisant ainsi les besoins en données labellisées et en ressources computationnelles.
+
+\vspace{0.3cm}
+
+Dans notre projet, le NLP est mobilisé à plusieurs niveaux : lors du filtrage thématique des articles à partir de mots-clés prédéfinis, lors de la génération automatique de résumés à l'aide du modèle Llama 3.2:3b, ainsi que lors de l'indexation sémantique des articles dans ChromaDB via des embeddings. Il intervient également dans le chatbot RAG, où le modèle Phi permet de générer des réponses contextualisées à partir des articles retrouvés. Cette intégration du NLP permet de transformer des publications brutes en informations structurées, pertinentes et interactives.
+
+% ===================================================================
+% 2.2.2 GRANDS MODÈLES DE LANGAGE (LLM)
+% ===================================================================
+
+\subsubsection{Grands modèles de langage (LLM)}
+
+Un grand modèle de langage (LLM) est un modèle d'intelligence artificielle possédant un grand nombre de paramètres — généralement plus d'un milliard — entraîné par apprentissage auto-supervisé sur de grandes quantités de texte. Ces modèles sont capables de reconnaître, d'interpréter et de générer du langage humain avec une fluidité et une cohérence remarquables.
+
+\vspace{0.3cm}
+
+L'architecture des LLM repose sur les \textbf{transformers}, introduits par Vaswani et al. en 2017. Cette architecture utilise un mécanisme d'\textbf{attention} qui permet au modèle de capturer les dépendances entre les mots, quelle que soit leur distance dans la phrase, rendant possible une parallélisation efficace des calculs lors de l'entraînement. C'est cette avancée qui a permis d'augmenter considérablement le nombre de paramètres des modèles, d'où le qualificatif « grand » les concernant.
+
+\vspace{0.3cm}
+
+Les LLM se distinguent par plusieurs caractéristiques clés :
+
+\begin{itemize}[label=$\bullet$, leftmargin=1.5cm]
+    \item \textbf{Compréhension contextuelle} : capacité à interpréter le sens d'un mot en fonction de son contexte.
+    \item \textbf{Génération de texte} : production de textes cohérents et fluides à partir d'une instruction (prompt).
+    \item \textbf{Apprentissage zero-shot et few-shot} : capacité à réaliser des tâches nouvelles sans entraînement spécifique, en se basant uniquement sur des instructions en langage naturel.
+    \item \textbf{Transfer learning} : capacité à adapter un modèle généraliste à des domaines spécifiques avec un volume limité de données.
+\end{itemize}
+
+\vspace{0.3cm}
+
+\subsubsection*{Classification zero-shot}
+
+La classification zero-shot est une capacité clé des LLM qui leur permet d'assigner une catégorie à un texte sans avoir été préalablement entraînés sur cette tâche spécifique. Le modèle reçoit une instruction en langage naturel décrivant les catégories possibles et doit classer le texte en conséquence.
+
+\vspace{0.3cm}
+
+Cette approche présente plusieurs avantages majeurs :
+
+\begin{itemize}[label=$\bullet$, leftmargin=1.5cm]
+    \item \textbf{Flexibilité} : permet d'ajouter ou de modifier des catégories sans ré-entraîner le modèle.
+    \item \textbf{Efficacité} : évite la phase coûteuse de collecte et d'annotation de données d'entraînement.
+    \item \textbf{Généralisation} : le modèle peut s'adapter à de nouveaux domaines sans apprentissage supplémentaire.
+\end{itemize}
+
+\vspace{0.3cm}
+
+Dans le cadre de notre projet, la classification zero-shot constitue une approche envisagée pour améliorer le filtrage thématique des articles. Toutefois, dans la version actuelle du prototype, le filtrage est réalisé à partir de mots-clés prédéfinis. L'intégration d'un LLM en mode zero-shot représente donc une perspective d'évolution permettant d'améliorer la précision de la sélection des publications pertinentes.
+
+\vspace{0.3cm}
+
+\subsubsection*{Modèles de langage utilisés dans le projet}
+
+Dans notre projet, deux modèles de langage sont utilisés via l'outil \textbf{Ollama} afin de réaliser des tâches complémentaires au sein du système.
+
+\vspace{0.3cm}
+
+\noindent
+\textbf{Llama 3.2:3b – Génération automatique des résumés}
+
+\vspace{0.2cm}
+
+\noindent
+Le modèle \textbf{Llama 3.2:3b} est utilisé pour générer automatiquement des résumés des articles scientifiques retenus après le filtrage thématique. Il est exécuté localement à l'aide d'Ollama. Ce choix permet de produire des synthèses textuelles facilitant la consultation rapide des publications par les chercheurs.
+
+\vspace{0.3cm}
+
+\noindent
+\textbf{Phi – Chatbot RAG}
+
+\vspace{0.2cm}
+
+\noindent
+Le modèle \textbf{Phi} est utilisé exclusivement dans le chatbot RAG pour générer des réponses aux questions des utilisateurs. Après la recherche des articles pertinents dans la base vectorielle ChromaDB, leur contenu est transmis au modèle Phi afin de produire une réponse contextualisée.
+
+\vspace{0.3cm}
+
+\noindent
+L'utilisation de ces deux modèles permet ainsi de répartir les tâches de traitement du langage naturel selon leurs besoins : Llama 3.2:3b assure la génération des résumés, tandis que Phi intervient dans la génération des réponses du chatbot.
+
+% ===================================================================
+% 2.2.3 EMBEDDINGS ET SIMILARITÉ SÉMANTIQUE
+% ===================================================================
+
+\subsubsection{Embeddings et similarité sémantique}
+
+Les embeddings (ou plongements lexicaux) sont des représentations numériques du langage qui permettent de traduire des mots, des phrases ou des documents en séquences de nombres (vecteurs) \cite{enioka2024}. Ces représentations vectorielles permettent à l'intelligence artificielle de comprendre le sens et les nuances du langage humain.
+
+\vspace{0.3cm}
+
+\subsubsection*{Définition et fonctionnement des embeddings}
+
+Chaque concept textuel est placé dans un espace vectoriel à plusieurs dimensions — par exemple 384, 768 ou 1536 dimensions. Dans cet espace, les concepts ayant des significations proches se retrouvent naturellement côte à côte, indépendamment des mots exacts utilisés. Par exemple, les mots « voiture » et « automobile » seront positionnés à proximité l'un de l'autre, tandis que « voiture » et « arbre » seront éloignés.
+
+\vspace{0.3cm}
+
+Les modèles d'embeddings sont généralement entraînés sur de grandes quantités de texte de manière non supervisée. Les plus connus sont :
+
+\begin{itemize}[label=$\bullet$, leftmargin=1.5cm]
+    \item \textbf{Word2Vec} : l'un des premiers modèles à avoir popularisé les embeddings de mots.
+    \item \textbf{GloVe} : embeddings basés sur les cooccurrences globales.
+    \item \textbf{BERT} : embeddings contextuels qui prennent en compte le contexte du mot dans la phrase.
+    \item \textbf{Sentence Transformers} : modèles spécialisés pour produire des embeddings de phrases entières.
+\end{itemize}
+
+\vspace{0.3cm}
+
+Les embeddings permettent de capturer des relations sémantiques complexes entre les mots. La figure \ref{fig:embeddings_relations} illustre trois types de relations :
+
+\begin{itemize}[label=$\bullet$, leftmargin=1.5cm]
+    \item \textbf{Relations de genre} : man → woman et king → queen suivent le même déplacement vectoriel.
+    \item \textbf{Relations temporelles} : les variations verbales (walking, swimming) sont capturées.
+    \item \textbf{Relations géographiques} : les associations pays → capitale (Spain → Madrid, Italy → Rome) sont conservées.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{pics/enbedding.jpeg}
+    \caption{Relations sémantiques capturées par les embeddings : genre, temps verbal et relations géographiques}
+    \label{fig:embeddings_relations}
+\end{figure}
+
+Dans notre projet, nous utilisons le modèle \texttt{all-MiniLM-L6-v2} de la bibliothèque \textbf{Sentence Transformers}. Ce modèle, basé sur l'architecture des transformers, est optimisé pour générer des embeddings de phrases et de documents. Il est particulièrement adapté à notre besoin car il est léger, efficace et open source.
+
+\vspace{0.3cm}
+
+\subsubsection*{Similarité sémantique et similarité cosinus}
+
+Pour mesurer si deux textes sont proches sémantiquement, les machines calculent l'angle entre leurs vecteurs, généralement via la \textbf{similarité cosinus}. Cette mesure produit un score compris entre -1 et 1 :
+
+\begin{itemize}[label=$\bullet$, leftmargin=1.5cm]
+    \item Un score proche de \textbf{1} indique des textes sémantiquement très proches.
+    \item Un score proche de \textbf{0} indique des concepts indépendants.
+    \item Un score proche de \textbf{-1} indique des concepts opposés.
+\end{itemize}
+
+\vspace{0.3cm}
+
+\begin{figure}[H]
+    \centering
+
+    \includegraphics[width=0.5\textwidth]{pics/similarité.jpeg}
+    \caption{Représentation vectorielle de mots proches dans l'espace sémantique}
+    \label{fig:embeddings_similarity}
+\end{figure}
+
+La figure \ref{fig:embeddings_similarity} présente une représentation vectorielle de mots proches dans l'espace sémantique. Les vecteurs voisins indiquent des concepts sémantiquement proches (voiture et bus), tandis que les vecteurs éloignés correspondent à des concepts opposés (voiture et pomme).
+
+Contrairement aux recherches traditionnelles par mots-clés, qui exigent une correspondance exacte, la recherche sémantique basée sur les embeddings trouve des contenus liés par l'intention. Par exemple, une requête comme « hébergement de vacances » permettra de trouver des phrases comme « louer une villa » ou « réserver un hôtel », même s'il n'y a aucun mot en commun.
+
+\vspace{0.3cm}
+
+\subsubsection*{Application dans notre projet}
+
+Dans notre projet, les embeddings sont utilisés à deux niveaux :
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.5cm]
+    \item \textbf{Indexation des articles} : chaque article est transformé en embedding et stocké dans la base vectorielle ChromaDB.
+    \item \textbf{Recherche sémantique} : la question de l'utilisateur est transformée en embedding et comparée aux embeddings des articles pour trouver les plus pertinents, via la similarité cosinus.
+\end{enumerate}
+
+Cette approche permet de dépasser la simple recherche par mots-clés pour effectuer une recherche basée sur le sens, améliorant significativement la pertinence des résultats.
+
+% ===================================================================
+% 2.2.4 RAG (Retrieval-Augmented Generation)
+% ===================================================================
+
+\subsubsection{RAG (Retrieval-Augmented Generation)}
+
+Le RAG (Retrieval-Augmented Generation) est une technique d'intelligence artificielle qui combine la recherche d'information (Retrieval) et la génération de texte (Generation) pour produire des réponses précises et contextuelles \cite{elastic2026}. Contrairement aux modèles de langage classiques qui génèrent des réponses uniquement à partir de leur mémoire interne, le RAG va d'abord chercher des documents pertinents dans une base de données, puis les utilise comme contexte pour générer une réponse.
+
+\vspace{0.3cm}
+
+\subsubsection*{Approches pour les chatbots : if-else, fine-tuning et RAG}
+
+Pour développer un chatbot capable de répondre aux questions des chercheurs, trois approches principales sont envisageables :
+
+\vspace{0.3cm}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.5cm]
+
+    \item \textbf{Approche par règles (if-else)} :
+    Cette approche consiste à définir manuellement des règles conditionnelles pour répondre aux questions des utilisateurs. Chaque question est analysée par correspondance de mots-clés, et une réponse prédéfinie est renvoyée. Bien que simple à mettre en œuvre, cette méthode est rigide et ne couvre que les questions prévues, rendant sa maintenance lourde et limitée face à la diversité du langage naturel.
+
+    \vspace{0.2cm}
+
+    \item \textbf{Approche par fine-tuning} :
+    Le fine-tuning consiste à prendre un modèle de langage pré-entraîné (comme Phi) et à l'entraîner spécifiquement sur un jeu de données de questions/réponses pour l'adapter à notre domaine. Cette approche offre des réponses naturelles et adaptées, mais elle nécessite des ressources matérielles importantes (GPU), un jeu de données labellisées volumineux et une expertise en apprentissage profond, ce qui dépasse le cadre de ce stage.
+
+    \vspace{0.2cm}
+
+    \item \textbf{Approche RAG (Retrieval-Augmented Generation)} :
+    Le RAG combine la recherche d'information (Retrieval) et la génération de texte (Generation). Le système va d'abord chercher les documents pertinents dans une base vectorielle (ChromaDB), puis génère une réponse basée sur ces documents via un LLM (Phi). Cette approche permet de répondre en s'appuyant sur des sources vérifiables et d'actualiser facilement les connaissances en mettant à jour la base de documents.
+
+\end{enumerate}
+
+\vspace{0.3cm}
+
+\textbf{Justification du choix RAG :}
+
+Le choix du RAG pour notre projet est motivé par plusieurs raisons :
+
+\begin{itemize}[label=$\bullet$, leftmargin=1.5cm]
+    \item L'approche if-else est trop rigide et limitée pour répondre à la diversité des questions des chercheurs.
+    \item Le fine-tuning nécessite un GPU, des données labellisées et une expertise en apprentissage profond, ressources et compétences non disponibles dans le cadre de ce stage.
+    \item Le RAG fonctionne sur CPU avec des embeddings légers, ne nécessite pas d'entraînement spécifique, permet d'ajouter ou de mettre à jour les articles simplement en actualisant la base de données, et garantit une traçabilité des réponses en citant les sources utilisées.
+\end{itemize}
+
+\vspace{0.3cm}
+
+Le tableau \ref{tab:approches_chatbot} synthétise ces trois approches et les raisons de notre choix.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{2.8cm}|p{3.2cm}|p{3.2cm}|p{3.2cm}|}
+\hline
+\textbf{Critère} & \textbf{If-else} & \textbf{Fine-tuning} & \textbf{RAG} \\
+\hline
+Principe & Règles conditionnelles & Entraînement sur données spécifiques & Recherche + Génération \\
+\hline
+Complexité & Faible & Élevée & Moyenne \\
+\hline
+Ressources nécessaires & Aucune & GPU, données labellisées & Base vectorielle \\
+\hline
+Maintenance & Lourde & Lourde & Légère \\
+\hline
+Sources citées & Non & Non & Oui \\
+\hline
+Sans GPU & Oui & Non & Oui \\
+\hline
+Choix final & Non retenu & Non retenu & Retenu \\
+\hline
+\end{tabular}
+\caption{Comparaison des approches pour les chatbots et justification du choix RAG}
+\label{tab:approches_chatbot}
+\end{table}
+
+\vspace{0.3cm}
+
+Les deux étapes principales du RAG sont :
+
+\begin{itemize}[label=$\bullet$, leftmargin=1.5cm]
+    \item \textbf{Retrieval (Récupération)} : recherche des documents pertinents dans une base de données (généralement une base vectorielle comme ChromaDB).
+    \item \textbf{Augmented Generation (Génération augmentée)} : utilisation de ces documents comme contexte pour générer une réponse via un LLM.
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Pourquoi le RAG est important :}
+
+\begin{itemize}[label=$\bullet$, leftmargin=1.5cm]
+    \item \textbf{Réduction des hallucinations} : le LLM génère des réponses basées sur des sources vérifiables.
+    \item \textbf{Accès à des connaissances actualisées} : les documents peuvent être mis à jour indépendamment du modèle.
+    \item \textbf{Traçabilité et transparence} : les sources des réponses sont citées, permettant une vérification.
+    \item \textbf{Adaptabilité} : le système peut être appliqué à différents domaines en changeant simplement la base de documents.
+\end{itemize}
+
+\vspace{0.3cm}
+
+La figure \ref{fig:rag_overview} présente une vue d'ensemble du processus RAG, depuis les sources de données brutes jusqu'à la génération de la réponse finale.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{pics/RAG.jpeg}
+    \caption{Vue d'ensemble du processus RAG : des sources de données à la réponse générée}
+    \label{fig:rag_overview}
+\end{figure}
+
+Le processus se déroule en plusieurs étapes :
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.5cm]
+    \item \textbf{Collecte des données} : les documents bruts sont collectés depuis différentes sources (HAL, arXiv, INRA Maroc, etc.).
+    \item \textbf{Préparation des données} : les documents sont nettoyés et normalisés.
+    \item \textbf{Vectorisation} : les documents sont transformés en embeddings via le modèle \texttt{all-MiniLM-L6-v2}.
+    \item \textbf{Stockage} : les embeddings sont indexés dans la base vectorielle ChromaDB.
+    \item \textbf{Question} : l'utilisateur pose une question en langage naturel.
+    \item \textbf{Retrieval} : le système recherche les documents les plus pertinents dans ChromaDB.
+    \item \textbf{Génération} : Phi génère une réponse en utilisant les documents trouvés comme contexte.
+    \item \textbf{Réponse} : la réponse est affichée à l'utilisateur avec les sources citées.
+\end{enumerate}
+
+\vspace{0.3cm}
+
+\textbf{Application dans notre projet :}
+
+Dans notre projet, le RAG est utilisé pour le chatbot de veille documentaire. Les articles collectés sont d'abord indexés dans ChromaDB sous forme d'embeddings. Lorsqu'un utilisateur pose une question, le système :
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.5cm]
+    \item Transforme la question en embedding via le modèle \texttt{all-MiniLM-L6-v2}.
+    \item Recherche dans ChromaDB les articles les plus similaires (Retrieval).
+    \item Utilise ces articles comme contexte.
+    \item Génère une réponse via Phi en s'appuyant sur ce contexte (Generation).
+    \item Cite les sources utilisées (titres et liens des articles).
+\end{enumerate}
+
+Cette approche garantit que les réponses du chatbot sont précises, vérifiables et basées sur des sources fiables.
+
+% ===================================================================
+% 2.2.5 API, flux RSS et web scraping
+% ===================================================================
+
+\subsubsection{API, flux RSS et web scraping}
+
+La collecte de données à partir de sources hétérogènes constitue une étape fondamentale dans notre projet. Trois méthodes principales sont utilisées pour interroger des sources documentaires externes : les API, les flux RSS et le web scraping. Chacune de ces méthodes présente des avantages et des contraintes spécifiques.
+
+\vspace{0.3cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{pics/methodeCollecte.png}
+    \caption{Les trois méthodes de collecte de données : API, flux RSS et web scraping}
+    \label{fig:collecte_methodes}
+\end{figure}
+
+\vspace{0.3cm}
+
+\subsubsection*{1. API (Application Programming Interface)}
+
+Une API est une interface de programmation qui permet à deux logiciels de communiquer de manière structurée. Elle fournit des points d'accès (endpoints) pour interroger une base de données et récupérer des données formatées, généralement en JSON ou XML. Il s'agit de la méthode officielle et recommandée pour récupérer des données d'un site web ou d'un service.
+
+\vspace{0.3cm}
+
+\textbf{Fonctionnement :} Le propriétaire du site fournit une porte d'entrée sécurisée qui permet à un logiciel de demander et recevoir des données dans un format structuré. Les requêtes sont généralement effectuées via le protocole HTTP et les réponses sont renvoyées sous forme de fichiers JSON ou XML.
+
+\vspace{0.3cm}
+
+\textbf{Avantages :}
+\begin{itemize}[label=$\bullet$, leftmargin=1.5cm]
+    \item Données en temps réel.
+    \item Très stables et rapides à traiter.
+    \item Parfaitement légales et documentées.
+    \item Respect des conditions d'usage du site.
+\end{itemize}
+
+\vspace{0.8cm}
+
+\textbf{Inconvénients :}
+\begin{itemize}[label=$\bullet$, leftmargin=1.5cm]
+    \item Souvent payantes ou nécessitent une clé d'authentification.
+    \item Peuvent avoir des limites de requêtes (rate limiting).
+    \item Nécessitent une intégration technique.
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Exemple :} L'intégration de cartes géographiques avec l'API Google Maps, ou l'API HAL pour récupérer des publications scientifiques \cite{hal2026}.
+
+\vspace{0.3cm}
+
+\subsubsection*{2. Flux RSS (Really Simple Syndication)}
+
+Les flux RSS sont des fichiers structurés en XML créés spécifiquement pour diffuser du contenu fréquemment mis à jour, tels que des articles de blog, des actualités ou des podcasts.
+
+\vspace{0.3cm}
+
+\textbf{Fonctionnement :} Le site web génère automatiquement un fichier XML listant les nouvelles publications. Un agrégateur de flux lit ce fichier pour avertir des nouveautés. Le contenu du flux se compose généralement des titres des mises à jour, des liens hypertextes correspondants, et de descriptions courtes.
+
+\vspace{0.3cm}
+
+\textbf{Avantages :}
+\begin{itemize}[label=$\bullet$, leftmargin=1.5cm]
+    \item Standardisé (format XML).
+    \item Très léger et gratuit.
+    \item Facile à intégrer avec des bibliothèques comme \texttt{feedparser}.
+    \item Permet une syndication de contenu automatisée.
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Inconvénients :}
+\begin{itemize}[label=$\bullet$, leftmargin=1.5cm]
+    \item Tous les sites n'en proposent pas.
+    \item Informations limitées (titre, date, résumé court).
+    \item Pas d'interaction bidirectionnelle.
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Exemple :} Utiliser des outils comme RSSowl pour suivre ses sites web préférés, ou le flux Atom d'arXiv \cite{arxiv2026}.
+
+\vspace{0.3cm}
+
+\subsubsection*{3. Web scraping}
+
+Le web scraping (ou extraction de données web) est la technique utilisée quand aucune API ou flux RSS n'est disponible. Il consiste à extraire automatiquement des données à partir de pages HTML en analysant leur structure.
+
+\vspace{0.3cm}
+
+\textbf{Fonctionnement :} Un robot (script) visite une page web comme un humain, télécharge le code source (HTML/CSS) et extrait automatiquement les informations ciblées (textes, prix, images). Des bibliothèques Python comme \texttt{BeautifulSoup}, \texttt{Selenium} ou \texttt{Scrapy} sont couramment utilisées.
+
+\vspace{0.3cm}
+
+\textbf{Avantages :}
+\begin{itemize}[label=$\bullet$, leftmargin=1.5cm]
+    \item Permet de récupérer des données sur n'importe quel site public.
+    \item Universel et flexible.
+    \item Aucune autorisation préalable nécessaire (dans la limite du légal).
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Inconvénients et points de vigilance :}
+\begin{itemize}[label=$\bullet$, leftmargin=1.5cm]
+    \item Fragile : si la structure HTML change, le code casse.
+    \item Peut être interdit par les conditions d'utilisation (CGU).
+    \item Nécessite de respecter les réglementations sur les données personnelles (RGPD).
+    \item Risque de blocage par des systèmes de protection (captcha, limitation d'IP).
+    \item Temps d'exécution potentiellement long.
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Exemple :} Scraping du site INRA Maroc pour récupérer les documents scientifiques, ou création d'un outil de gestion des avis Google Maps.
+
+\vspace{0.3cm}
+
+\textbf{Cadre légal :} En l'absence de réglementation spécifique, le cadre légal du web scraping demeure une zone floue. Il est essentiel de consulter les Conditions Générales d'Utilisation (CGU) des sites et le fichier \texttt{robots.txt}. Le respect des droits d'auteur, du droit des contrats, du droit de la protection des données (RGPD) et du droit de la concurrence est impératif.
+
+\vspace{0.3cm}
+
+\textbf{Application dans notre projet :}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{4cm}|p{4cm}|p{6cm}|}
+\hline
+\textbf{Source} & \textbf{Méthode utilisée} & \textbf{Justification} \\
+\hline
+HAL & API & Source prioritaire, API publique documentée \\
+\hline
+INRA Maroc & Web scraping & Absence d'API ou de flux RSS \\
+\hline
+arXiv & Flux Atom & Flux Atom et API disponibles et maintenus \\
+\hline
+\end{tabular}
+\caption{Méthodes de collecte utilisées dans le projet}
+\label{tab:collecte_methodes}
+\end{table}
+
+Cette diversité de méthodes permet à l'agent de collecter des données provenant de sources hétérogènes, conformément aux spécifications du cahier des charges, tout en respectant les contraintes techniques et légales de chaque source.
+
+% ===================================================================
+% 2.3 SOURCES DOCUMENTAIRES
+% ===================================================================
+
+\subsection{Sources documentaires}
+
+Cette section présente les sources documentaires que nous avons effectivement intégrées ou explorées dans le cadre de notre projet, en se concentrant sur celles qui ont été utilisées dans le prototype.
+
+% ===================================================================
+% 2.3.1 INRA MAROC
+% ===================================================================
+
+\subsubsection{INRA Maroc}
+
+L'Institut National de la Recherche Agronomique du Maroc (INRA) est l'organisme de recherche public marocain en agronomie. Il publie régulièrement des documents scientifiques et techniques dans les domaines de l'agriculture, de la sécurité alimentaire et du développement rural.
+
+\begin{itemize}[label=$\bullet$, leftmargin=1.5cm]
+    \item \textbf{URL :} \texttt{https://www.inra.org.ma/fr/documents-scientifiques-et-techniques}
+    \item \textbf{Mode d'accès :} Web scraping (absence d'API publique ou de flux RSS)
+    \item \textbf{Contenu :} Documents scientifiques, guides techniques, actes de congrès, fiches techniques
+    \item \textbf{Langue :} Français et arabe
+    \item \textbf{Statut :} Intégrée dans le prototype
+\end{itemize}
+
+\vspace{0.3cm}
+
+Cette source a été intégrée car elle est en accès libre et propose des publications pertinentes dans le domaine agronomique. L'absence d'API ou de flux RSS a nécessité l'utilisation du web scraping pour la collecte des articles.

@@ -1,0 +1,85 @@
+\newpage
+\thispagestyle{empty}
+
+% ===== AJOUTER DANS LA TABLE DES MATIÈRES =====
+\addcontentsline{toc}{section}{Introduction générale}
+
+\begin{center}
+    \vspace*{2cm}
+    {\Huge \textbf{Introduction générale}}
+    \vspace{1cm}
+\end{center}
+
+Les systèmes embarqués sont omniprésents dans notre quotidien :
+électroménager, automobile, télécommunications, santé, etc. Leur conception est
+fortement contrainte par des ressources limitées (mémoire, puissance de calcul,
+consommation énergétique) et des exigences de coût. Ces contraintes imposent
+l'utilisation de langages de programmation de bas niveau à gestion manuelle de
+la mémoire comme le C, qui offre un contrôle précis du matériel mais ne
+fournit aucune protection native contre les erreurs de gestion mémoire. Par
+ailleurs, de nombreux appareils sont rapidement abandonnés par leurs
+fabricants (fin de vie, EOL), ne recevant plus jamais de correctifs de
+sécurité.
+
+
+\vspace{0.3cm}
+
+Parmi les vulnérabilités les plus persistantes, l'attaque par
+dépassement de tampon (buffer overflow) exploite une mauvaise gestion de la
+mémoire pour détourner le flux d'exécution d'un programme. Ses conséquences
+peuvent aller du simple déni de service (DoS) à la prise de contrôle totale de
+l'appareil.
+
+\vspace{0.3cm}
+
+Notre projet se concentre sur le routeur TP-Link TL-WR841N V11, un modèle
+massivement distribué, officiellement en fin de vie (EOL), et vulnérable à
+plusieurs failles de type débordement de tampon (\textit{buffer overflow}),
+dont la CVE-2022-30024. L'objectif de notre étude est triple : premièrement,
+la mise en place d'une émulation pour amorcer l'analyse dynamique ;
+deuxièmement, la réalisation d'une analyse statique approfondie ; et enfin,
+l'exécution concrète de l'attaque sur un routeur physique.
+\vspace{0.3cm}
+
+Ce rapport est structuré en quatre chapitres principaux :
+
+\vspace{0.2cm}
+
+Le \textbf{premier chapitre} pose le contexte des systèmes embarqués, en
+abordant leur définition, leur architecture, leurs domaines d'application
+et les contraintes spécifiques qui pèsent sur leur conception. Il présente
+également les problématiques de sécurité liées à ces systèmes, ainsi que
+les différents types d'attaques auxquelles ils sont exposés.
+
+\vspace{0.2cm}
+
+Le \textbf{deuxième chapitre} dresse un état de l'art des routeurs en tant
+que systèmes embarqués critiques. Il détaille l'architecture matérielle des
+routeurs, leur fonctionnement et les différents types existants. Il justifie
+également notre choix du routeur TP-Link TL-WR841N V11, avant d'explorer
+l'architecture MIPS32 et l'environnement Linux embarqué, et de présenter les
+vulnérabilités connues (CVEs) qui menacent ce type d'équipements.
+
+\vspace{0.2cm}
+
+Le \textbf{troisième chapitre} est consacré à la conception des solutions
+de protection contre les attaques par buffer overflow. Il détaille le
+fonctionnement de cette vulnérabilité, puis passe en revue les différentes
+techniques de défense existantes (ASLR, NX Bit, CFI, Fortify Source,
+Stack Canary et Shadow Stack). Il justifie enfin notre choix du couple
+Stack Canary et Shadow Stack, en comparant leur efficacité, leur overhead
+et leur compatibilité avec l'architecture MIPS.
+
+\vspace{0.2cm}
+
+% Le \textbf{quatrième chapitre} présente la mise en œuvre pratique de notre
+% projet. Il décrit l'environnement de développement mis en place, l'extraction
+% et l'analyse du firmware du routeur, ainsi que les tentatives d'émulation
+% avec QEMU. Il détaille ensuite l'attaque par buffer overflow réalisée sur
+% le routeur physique via curl, avant de discuter les limites de l'implémentation.
+Le \textbf{quatrième chapitre} présente la mise en œuvre pratique de notre projet. Il décrit l'environnement de développement mis en place, l'extraction et l'analyse du firmware du routeur, ainsi que les tentatives d'émulation avec QEMU. Suite à ces tentatives, il expose l'analyse statique du binaire menée pour identifier précisément la vulnérabilité. Il détaille ensuite l'attaque par \textit{buffer overflow} réalisée sur le routeur physique via \texttt{curl}, avant de discuter les limites de l'implémentation.
+\vspace{0.2cm}
+
+Enfin, la \textbf{conclusion} synthétise les résultats obtenus, discute les
+limites de notre étude et propose des perspectives d'amélioration pour la
+sécurisation des systèmes embarqués à faibles ressources.
