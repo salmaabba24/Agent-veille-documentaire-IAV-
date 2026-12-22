@@ -1712,3 +1712,138 @@
 2026-12-16 16:35:02,378 - INFO - 127.0.0.1 - - [16/Dec/2026 16:35:02] "GET /admin/stats HTTP/1.1" 200 -
 2026-12-16 16:35:02,395 - INFO - 127.0.0.1 - - [16/Dec/2026 16:35:02] "GET /admin/articles HTTP/1.1" 200 -
 2026-12-16 16:35:02,410 - INFO - 127.0.0.1 - - [16/Dec/2026 16:35:02] "GET /admin/logs HTTP/1.1" 200 -
+2026-12-21 03:39:59,305 - INFO - No device provided, using cpu
+2026-12-21 03:40:00,537 - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-21 03:40:00,547 - WARNING - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-21 03:40:00,589 - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/modules.json "HTTP/1.1 200 OK"
+2026-12-21 03:40:00,777 - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-21 03:40:00,812 - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/config_sentence_transformers.json "HTTP/1.1 200 OK"
+2026-12-21 03:40:00,843 - INFO - Loading SentenceTransformer model from sentence-transformers/all-MiniLM-L6-v2.
+2026-12-21 03:40:00,993 - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-21 03:40:01,057 - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/config_sentence_transformers.json "HTTP/1.1 200 OK"
+2026-12-21 03:40:01,205 - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+2026-12-21 03:40:01,252 - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/README.md "HTTP/1.1 200 OK"
+2026-12-21 03:40:01,409 - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-21 03:40:01,441 - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/modules.json "HTTP/1.1 200 OK"
+2026-12-21 03:40:01,606 - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/sentence_bert_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-21 03:40:01,645 - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/sentence_bert_config.json "HTTP/1.1 200 OK"
+2026-12-21 03:40:01,798 - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/adapter_config.json "HTTP/1.1 404 Not Found"
+2026-12-21 03:40:01,944 - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-21 03:40:01,975 - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/config.json "HTTP/1.1 200 OK"
+2026-12-21 03:40:02,924 - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-12-21 03:40:03,176 - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/preprocessor_config.json "HTTP/1.1 404 Not Found"
+2026-12-21 03:40:03,322 - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/video_preprocessor_config.json "HTTP/1.1 404 Not Found"
+2026-12-21 03:40:03,471 - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/preprocessor_config.json "HTTP/1.1 404 Not Found"
+2026-12-21 03:40:03,618 - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-21 03:40:03,648 - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-12-21 03:40:03,793 - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-21 03:40:03,823 - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/config.json "HTTP/1.1 200 OK"
+2026-12-21 03:40:03,969 - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-21 03:40:04,011 - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/config.json "HTTP/1.1 200 OK"
+2026-12-21 03:40:04,161 - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-21 03:40:04,191 - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-12-21 03:40:04,359 - INFO - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-21 03:40:04,519 - INFO - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-21 03:40:05,024 - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/1_Pooling/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-21 03:40:05,055 - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/1_Pooling%2Fconfig.json "HTTP/1.1 200 OK"
+2026-12-21 03:40:05,210 - INFO - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+2026-12-21 03:40:08,751 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://100.91.179.207:5000
+2026-12-21 03:40:08,754 - INFO - [33mPress CTRL+C to quit[0m
+2026-12-21 03:40:30,139 - INFO - 127.0.0.1 - - [21/Dec/2026 03:40:30] "[36mGET /index.html HTTP/1.1[0m" 304 -
+2026-12-21 03:40:33,413 - INFO - 127.0.0.1 - - [21/Dec/2026 03:40:33] "[36mGET /script.js HTTP/1.1[0m" 304 -
+2026-12-21 03:40:33,484 - INFO - 127.0.0.1 - - [21/Dec/2026 03:40:33] "[36mGET /style.css?v=2 HTTP/1.1[0m" 304 -
+2026-12-21 03:40:34,150 - INFO - 127.0.0.1 - - [21/Dec/2026 03:40:34] "GET /articles.json?t=1797853233941 HTTP/1.1" 200 -
+2026-12-21 03:40:34,366 - INFO - 127.0.0.1 - - [21/Dec/2026 03:40:34] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-12-21 03:41:28,567 - INFO - 127.0.0.1 - - [21/Dec/2026 03:41:28] "[36mGET /admin HTTP/1.1[0m" 304 -
+2026-12-21 03:41:28,776 - INFO - 127.0.0.1 - - [21/Dec/2026 03:41:28] "[36mGET /admin.css HTTP/1.1[0m" 304 -
+2026-12-21 03:41:28,791 - INFO - 127.0.0.1 - - [21/Dec/2026 03:41:28] "[36mGET /admin.js HTTP/1.1[0m" 304 -
+2026-12-21 03:41:33,002 - INFO - 127.0.0.1 - - [21/Dec/2026 03:41:33] "GET /admin/sources HTTP/1.1" 200 -
+2026-12-21 03:41:33,283 - INFO - 127.0.0.1 - - [21/Dec/2026 03:41:33] "GET /admin/stats HTTP/1.1" 200 -
+2026-12-21 03:41:33,341 - INFO - 127.0.0.1 - - [21/Dec/2026 03:41:33] "GET /admin/sources HTTP/1.1" 200 -
+2026-12-21 03:41:33,342 - INFO - 127.0.0.1 - - [21/Dec/2026 03:41:33] "GET /admin/articles HTTP/1.1" 200 -
+2026-12-21 03:41:33,380 - INFO - 127.0.0.1 - - [21/Dec/2026 03:41:33] "GET /admin/stats HTTP/1.1" 200 -
+2026-12-21 03:41:33,391 - INFO - 127.0.0.1 - - [21/Dec/2026 03:41:33] "GET /admin/logs HTTP/1.1" 200 -
+2026-12-21 03:41:33,414 - INFO - 127.0.0.1 - - [21/Dec/2026 03:41:33] "GET /admin/articles HTTP/1.1" 200 -
+2026-12-21 03:41:33,567 - INFO - 127.0.0.1 - - [21/Dec/2026 03:41:33] "GET /admin/logs HTTP/1.1" 200 -
+2026-12-21 03:42:38,252 - INFO - 127.0.0.1 - - [21/Dec/2026 03:42:38] "[36mGET /index.html HTTP/1.1[0m" 304 -
+2026-12-21 03:42:38,889 - INFO - 127.0.0.1 - - [21/Dec/2026 03:42:38] "[36mGET /script.js HTTP/1.1[0m" 304 -
+2026-12-21 03:42:38,891 - INFO - 127.0.0.1 - - [21/Dec/2026 03:42:38] "[36mGET /style.css?v=2 HTTP/1.1[0m" 304 -
+2026-12-21 03:42:39,039 - INFO - 127.0.0.1 - - [21/Dec/2026 03:42:39] "GET /articles.json?t=1797853359015 HTTP/1.1" 200 -
+2026-12-21 03:44:37,772 - INFO - 127.0.0.1 - - [21/Dec/2026 03:44:37] "GET /articles.json?t=1797853477377 HTTP/1.1" 200 -
+2026-12-21 03:44:42,432 - INFO - 127.0.0.1 - - [21/Dec/2026 03:44:42] "OPTIONS /api/chat HTTP/1.1" 200 -
+2026-12-21 03:46:08,897 - INFO - 127.0.0.1 - - [21/Dec/2026 03:46:08] "GET /articles.json?t=1797853566609 HTTP/1.1" 200 -
+2026-12-21 03:46:47,738 - INFO - 127.0.0.1 - - [21/Dec/2026 03:46:47] "POST /api/chat HTTP/1.1" 200 -
+2026-12-21 03:46:48,608 - INFO - No device provided, using cpu
+2026-12-21 03:46:49,654 - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-21 03:46:49,657 - WARNING - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-21 03:46:49,695 - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/modules.json "HTTP/1.1 200 OK"
+2026-12-21 03:46:49,856 - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-21 03:46:49,889 - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/config_sentence_transformers.json "HTTP/1.1 200 OK"
+2026-12-21 03:46:49,893 - INFO - Loading SentenceTransformer model from sentence-transformers/all-MiniLM-L6-v2.
+2026-12-21 03:46:50,048 - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-21 03:46:50,095 - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/config_sentence_transformers.json "HTTP/1.1 200 OK"
+2026-12-21 03:46:50,304 - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+2026-12-21 03:46:50,342 - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/README.md "HTTP/1.1 200 OK"
+2026-12-21 03:46:50,493 - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-21 03:46:50,526 - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/modules.json "HTTP/1.1 200 OK"
+2026-12-21 03:46:50,670 - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/sentence_bert_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-21 03:46:50,701 - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/sentence_bert_config.json "HTTP/1.1 200 OK"
+2026-12-21 03:46:50,849 - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/adapter_config.json "HTTP/1.1 404 Not Found"
+2026-12-21 03:46:50,993 - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-21 03:46:51,032 - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/config.json "HTTP/1.1 200 OK"
+2026-12-21 03:46:51,822 - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-12-21 03:46:51,965 - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/preprocessor_config.json "HTTP/1.1 404 Not Found"
+2026-12-21 03:46:52,123 - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/video_preprocessor_config.json "HTTP/1.1 404 Not Found"
+2026-12-21 03:46:52,367 - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/preprocessor_config.json "HTTP/1.1 404 Not Found"
+2026-12-21 03:46:52,585 - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-21 03:46:52,618 - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-12-21 03:46:52,773 - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-21 03:46:52,819 - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/config.json "HTTP/1.1 200 OK"
+2026-12-21 03:46:53,396 - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-21 03:46:53,431 - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/config.json "HTTP/1.1 200 OK"
+2026-12-21 03:46:53,598 - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-21 03:46:53,629 - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-12-21 03:46:53,649 - INFO - 127.0.0.1 - - [21/Dec/2026 03:46:53] "GET /articles.json?t=1797853612932 HTTP/1.1" 200 -
+2026-12-21 03:46:54,076 - INFO - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-21 03:46:54,316 - INFO - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-21 03:47:04,863 - INFO - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+2026-12-21 03:50:06,891 - INFO - 127.0.0.1 - - [21/Dec/2026 03:50:06] "GET /articles.json?t=1797853804742 HTTP/1.1" 200 -
+2026-12-21 03:50:08,270 - INFO - 127.0.0.1 - - [21/Dec/2026 03:50:08] "GET /articles.json?t=1797853808164 HTTP/1.1" 200 -
+2026-12-21 03:50:56,276 - INFO - 127.0.0.1 - - [21/Dec/2026 03:50:56] "GET /articles.json?t=1797853856044 HTTP/1.1" 200 -
+2026-12-21 03:51:20,119 - INFO - 127.0.0.1 - - [21/Dec/2026 03:51:20] "GET /articles.json?t=1797853880018 HTTP/1.1" 200 -
+2026-12-21 03:51:24,716 - INFO - 127.0.0.1 - - [21/Dec/2026 03:51:24] "GET /articles.json?t=1797853884625 HTTP/1.1" 200 -
+2026-12-21 03:51:57,384 - INFO - 127.0.0.1 - - [21/Dec/2026 03:51:57] "GET /articles.json?t=1797853917292 HTTP/1.1" 200 -
+2026-12-21 03:52:10,905 - INFO - 127.0.0.1 - - [21/Dec/2026 03:52:10] "GET /articles.json?t=1797853930810 HTTP/1.1" 200 -
+2026-12-21 03:52:26,277 - INFO - 127.0.0.1 - - [21/Dec/2026 03:52:26] "GET /articles.json?t=1797853946231 HTTP/1.1" 200 -
+2026-12-21 03:52:33,238 - INFO - 127.0.0.1 - - [21/Dec/2026 03:52:33] "GET /articles.json?t=1797853953160 HTTP/1.1" 200 -
+2026-12-21 03:52:35,945 - INFO - 127.0.0.1 - - [21/Dec/2026 03:52:35] "OPTIONS /api/chat HTTP/1.1" 200 -
+2026-12-21 03:52:41,744 - INFO - 127.0.0.1 - - [21/Dec/2026 03:52:41] "GET /articles.json?t=1797853961690 HTTP/1.1" 200 -
+2026-12-21 03:54:08,726 - INFO - 127.0.0.1 - - [21/Dec/2026 03:54:08] "GET /articles.json?t=1797854046871 HTTP/1.1" 200 -
+2026-12-21 03:54:27,491 - INFO - 127.0.0.1 - - [21/Dec/2026 03:54:27] "POST /api/chat HTTP/1.1" 200 -
+2026-12-21 03:54:39,983 - INFO - 127.0.0.1 - - [21/Dec/2026 03:54:39] "GET /articles.json?t=1797854079744 HTTP/1.1" 200 -
+2026-12-21 03:55:10,418 - INFO - 127.0.0.1 - - [21/Dec/2026 03:55:10] "GET /articles.json?t=1797854110290 HTTP/1.1" 200 -
+2026-12-21 03:57:49,874 - INFO - 127.0.0.1 - - [21/Dec/2026 03:57:49] "GET /articles.json?t=1797854269576 HTTP/1.1" 200 -
+2026-12-21 03:57:52,679 - INFO - 127.0.0.1 - - [21/Dec/2026 03:57:52] "[36mGET /admin HTTP/1.1[0m" 304 -
+2026-12-21 03:57:52,794 - INFO - 127.0.0.1 - - [21/Dec/2026 03:57:52] "[36mGET /admin.css HTTP/1.1[0m" 304 -
+2026-12-21 03:57:52,810 - INFO - 127.0.0.1 - - [21/Dec/2026 03:57:52] "[36mGET /admin.js HTTP/1.1[0m" 304 -
+2026-12-21 03:58:17,666 - INFO - 127.0.0.1 - - [21/Dec/2026 03:58:17] "GET /admin/sources HTTP/1.1" 200 -
+2026-12-21 03:58:17,683 - INFO - 127.0.0.1 - - [21/Dec/2026 03:58:17] "GET /admin/stats HTTP/1.1" 200 -
+2026-12-21 03:58:17,696 - INFO - 127.0.0.1 - - [21/Dec/2026 03:58:17] "GET /admin/articles HTTP/1.1" 200 -
+2026-12-21 03:58:17,710 - INFO - 127.0.0.1 - - [21/Dec/2026 03:58:17] "GET /admin/sources HTTP/1.1" 200 -
+2026-12-21 03:58:17,720 - INFO - 127.0.0.1 - - [21/Dec/2026 03:58:17] "GET /admin/stats HTTP/1.1" 200 -
+2026-12-21 03:58:17,726 - INFO - 127.0.0.1 - - [21/Dec/2026 03:58:17] "GET /admin/articles HTTP/1.1" 200 -
+2026-12-21 03:58:17,735 - INFO - 127.0.0.1 - - [21/Dec/2026 03:58:17] "GET /admin/logs HTTP/1.1" 200 -
+2026-12-21 03:58:17,747 - INFO - 127.0.0.1 - - [21/Dec/2026 03:58:17] "GET /admin/logs HTTP/1.1" 200 -
+2026-12-21 04:05:59,148 - INFO - 127.0.0.1 - - [21/Dec/2026 04:05:59] "GET /articles.json?t=1797854759025 HTTP/1.1" 200 -
+2026-12-21 04:06:19,221 - INFO - 127.0.0.1 - - [21/Dec/2026 04:06:19] "GET /articles.json?t=1797854779170 HTTP/1.1" 200 -
+2026-12-21 04:06:45,973 - INFO - 127.0.0.1 - - [21/Dec/2026 04:06:45] "GET /articles.json?t=1797854805921 HTTP/1.1" 200 -
+2026-12-21 04:06:51,827 - INFO - 127.0.0.1 - - [21/Dec/2026 04:06:51] "GET /articles.json?t=1797854811786 HTTP/1.1" 200 -
+2026-12-21 04:06:52,596 - INFO - 127.0.0.1 - - [21/Dec/2026 04:06:52] "GET /articles.json?t=1797854812272 HTTP/1.1" 200 -
+2026-12-21 04:06:53,525 - INFO - 127.0.0.1 - - [21/Dec/2026 04:06:53] "GET /articles.json?t=1797854813255 HTTP/1.1" 200 -
+2026-12-21 04:09:06,191 - INFO - 127.0.0.1 - - [21/Dec/2026 04:09:06] "GET /articles.json?t=1797854946129 HTTP/1.1" 200 -
+2026-12-21 04:09:06,799 - INFO - 127.0.0.1 - - [21/Dec/2026 04:09:06] "GET /articles.json?t=1797854946773 HTTP/1.1" 200 -
+2026-12-21 08:37:06,079 - INFO - 127.0.0.1 - - [21/Dec/2026 08:37:06] "GET /articles.json?t=1797871025812 HTTP/1.1" 200 -
+2026-12-21 08:37:07,286 - INFO - 127.0.0.1 - - [21/Dec/2026 08:37:07] "GET /articles.json?t=1797871027264 HTTP/1.1" 200 -

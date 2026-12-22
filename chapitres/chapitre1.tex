@@ -1,0 +1,275 @@
+\noindent
+{\Large \textbf{Chapitre 1 : }}
+
+\vspace{0.5cm}
+
+\noindent
+{\Large \textbf{Contexte général du projet}}
+
+\vspace{1cm}
+
+% ===================================================================
+% SOMMAIRE DU CHAPITRE 1
+% ===================================================================
+
+\begin{center}
+    \textbf{SOMMAIRE}
+
+    \vspace{0.1cm}
+    \rule{\linewidth}{0.5pt}
+
+    \begin{enumerate}[label=\textbf{\arabic*}.]
+        \item \textbf{Présentation de l'organisme hôte}
+        \begin{enumerate}[label=\arabic*.,leftmargin=2em]
+            \item Identité de l'organisme
+            \item Présentation du Centre de Documentation
+            \item Missions et services du Centre de Documentation
+        \end{enumerate}
+
+        \item \textbf{Projet de stage}
+        \begin{enumerate}[label=\arabic*.,leftmargin=2em]
+            \item Contexte et constat
+            \item Enjeux du projet
+            \item Problématique
+            \item Objectifs du stage
+            \item Positionnement par rapport aux outils existants
+        \end{enumerate}
+
+        \item \textbf{Conduite de projet}
+        \begin{enumerate}[label=\arabic*.,leftmargin=2em]
+            \item Méthodologie de travail
+        \end{enumerate}
+    \end{enumerate}
+
+    \rule{\linewidth}{0.5pt}
+\end{center}
+
+\newpage
+
+% ===================================================================
+% CHAPITRE 1 : CONTEXTE GÉNÉRAL DU PROJET
+% ===================================================================
+
+\section{Contexte général du projet}
+
+% ===================================================================
+% 1.1 INTRODUCTION DU CHAPITRE
+% ===================================================================
+
+\subsection*{\textit{Introduction :}}
+\addcontentsline{toc}{subsection}{Introduction du chapitre 1}
+\begin{itshape}
+\noindent
+Ce chapitre présente le cadre général dans lequel s'inscrit notre projet de stage. Nous y présentons la structure d'accueil, à savoir l'Institut Agronomique et Vétérinaire Hassan II et son Centre de Documentation, en détaillant leurs missions et leurs services. Nous exposons ensuite le constat initial ayant motivé ce projet, la problématique à résoudre, les objectifs poursuivis ainsi que la démarche méthodologique adoptée pour mener à bien ce travail.
+\end{itshape}
+
+% ===================================================================
+% 1.2 PRÉSENTATION DE L'ORGANISME HÔTE
+% ===================================================================
+
+\subsection{Présentation de l'organisme hôte}
+% PAS DE \addcontentsline ici (automatique)
+
+% ===================================================================
+% 1.2.1 IDENTITÉ DE L'ORGANISME
+% ===================================================================
+
+\subsubsection{Identité de l'organisme}
+% PAS DE \addcontentsline ici (automatique)
+
+L'Institut Agronomique et Vétérinaire Hassan II (IAV) est un établissement d'enseignement supérieur et de recherche marocain, créé en 1966. Il a pour mission la formation d'ingénieurs et de vétérinaires, ainsi que la conduite de recherches scientifiques dans les domaines agricoles, vétérinaires et environnementaux. L'IAV est reconnu pour son excellence académique et son rôle actif dans le développement du secteur agricole au Maroc et en Afrique.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{pics/IAV.png}
+    \caption{Logo de l'Institut Agronomique et Vétérinaire Hassan II}
+    \label{fig:iav}
+\end{figure}
+
+% ===================================================================
+% 1.2.2 PRÉSENTATION DU CENTRE DE DOCUMENTATION
+% ===================================================================
+
+\subsubsection{Présentation du Centre de Documentation}
+% PAS DE \addcontentsline ici (automatique)
+
+Le Centre de Documentation de l'IAV est une structure dédiée à l'accès à l'information scientifique et technique \cite{iav2026}. Il met à disposition des chercheurs, des enseignants et des étudiants une large gamme de ressources documentaires, incluant des bases de données internationales (HAL, arXiv, PubMed, FAO, CABI, ProQuest), des fonds institutionnels marocains (INRA, Ministère de l'Agriculture) et des fonds internes propres à l'IAV (Éditions IAV, Fonds Paul Pascon).
+
+Le centre assure également des prestations de veille documentaire, de formation et de soutien à la recherche. Il joue un rôle central dans la diffusion de l'information scientifique au sein de l'établissement.
+
+% ===================================================================
+% 1.2.3 MISSIONS ET SERVICES DU CENTRE DE DOCUMENTATION
+% ===================================================================
+
+\subsubsection{Missions et services du Centre de Documentation}
+% PAS DE \addcontentsline ici (automatique)
+
+Le Centre de Documentation assure plusieurs missions :
+
+\begin{itemize}[label=$\bullet$, leftmargin=1.5cm]
+    \item \textbf{Accès aux ressources documentaires} : mise à disposition des bases de données, revues et ouvrages spécialisés.
+    \item \textbf{Veille documentaire} : surveillance des nouvelles publications et diffusion de l'information pertinente.
+    \item \textbf{Formation des utilisateurs} : accompagnement des chercheurs et étudiants dans l'utilisation des outils documentaires.
+    \item \textbf{Soutien à la recherche} : aide à la recherche bibliographique et à la publication scientifique.
+\end{itemize}
+
+Ce projet de stage s'inscrit dans la mission de veille documentaire du centre, en proposant une solution automatisée pour collecter, filtrer et diffuser les publications pertinentes.
+
+% ===================================================================
+% 1.3 PROJET DE STAGE
+% ===================================================================
+
+\subsection{Projet de stage}
+% PAS DE \addcontentsline ici (automatique)
+
+% ===================================================================
+% 1.3.1 CONTEXTE ET CONSTAT
+% ===================================================================
+
+\subsubsection{Contexte et constat}
+% PAS DE \addcontentsline ici (automatique)
+
+Aujourd'hui, chaque fonds documentaire est consultable individuellement via des bornes tactiles dédiées affichant la plateforme native de chaque éditeur. Cette organisation, bien qu'efficace pour une recherche ciblée, ne permet pas une vue d'ensemble automatisée des nouvelles publications pertinentes.
+
+La veille documentaire repose encore sur une surveillance manuelle effectuée par le personnel du centre de documentation et par les chercheurs eux-mêmes. Cette méthode présente plusieurs limites :
+
+\begin{itemize}[label=$\bullet$, leftmargin=1.5cm]
+    \item \textbf{Temps considérable} : les chercheurs consacrent des heures à la recherche et au filtrage manuel des publications.
+    \item \textbf{Risque de manquer des informations} : certaines publications pertinentes peuvent être ignorées en raison du volume croissant de données.
+    \item \textbf{Absence de vue centralisée} : chaque source est consultée séparément, sans vision globale.
+    \item \textbf{Absence d'interaction intelligente} : les chercheurs ne peuvent pas interroger les articles collectés pour obtenir des réponses ciblées.
+\end{itemize}
+
+% ===================================================================
+% 1.3.2 ENJEUX DU PROJET
+% ===================================================================
+
+\subsubsection{Enjeux du projet}
+% PAS DE \addcontentsline ici (automatique)
+
+Face à ce constat, le Centre de Documentation a souhaité développer un prototype d'agent de veille automatisé. Les enjeux du projet sont multiples :
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.5cm]
+    \item \textbf{Automatisation} : collecter automatiquement les nouvelles publications depuis les sources documentaires.
+    \item \textbf{Filtrage intelligent} : identifier les publications pertinentes selon des critères thématiques prédéfinis.
+    \item \textbf{Enrichissement} : générer des fiches de lecture automatiques pour chaque publication retenue.
+    \item \textbf{Recommandation} : classer les articles par pertinence pour faciliter la lecture prioritaire.
+    \item \textbf{Diffusion proactive} : générer un rapport périodique (HTML) des nouvelles publications.
+    \item \textbf{Interaction intelligente} : développer un chatbot RAG pour répondre aux questions des chercheurs en langage naturel.
+\end{enumerate}
+
+L'intégration d'un \textbf{chatbot RAG} (Retrieval-Augmented Generation) constitue un enjeu majeur. Il permettra aux chercheurs de poser des questions en langage naturel et d'obtenir des réponses précises, directement extraites des articles collectés, avec leurs sources. Cette fonctionnalité transforme la veille documentaire passive en un outil interactif de recherche d'information.
+
+% ===================================================================
+% 1.3.3 PROBLÉMATIQUE
+% ===================================================================
+
+\subsubsection{Problématique}
+% PAS DE \addcontentsline ici (automatique)
+
+\begin{center}
+    \fbox{\parbox{0.9\textwidth}{
+        \centering
+        \textbf{Comment automatiser la veille documentaire à partir de}
+        \\
+        \textbf{sources scientifiques, identifier automatiquement les}
+        \\
+        \textbf{publications pertinentes pour les domaines de recherche}
+        \\
+        \textbf{de l'IAV, diffuser cette information de façon proactive}
+        \\
+        \textbf{auprès des chercheurs, et leur permettre d'interagir}
+        \\
+        \textbf{avec les articles collectés via un chatbot intelligent}
+        \\
+        \textbf{capable de répondre à leurs questions en langage naturel ?}
+    }}
+\end{center}
+
+% ===================================================================
+% 1.3.4 OBJECTIFS DU STAGE
+% ===================================================================
+
+\subsubsection{Objectifs du stage}
+% PAS DE \addcontentsline ici (automatique)
+
+\noindent\textbf{Objectif général :}
+
+Concevoir et développer un prototype fonctionnel d'agent de veille documentaire automatisé, capable de collecter, filtrer, résumer, recommander et diffuser périodiquement les nouvelles publications pertinentes, tout en permettant une interaction via un chatbot RAG.
+
+\noindent\textbf{Objectifs spécifiques :}
+
+\begin{itemize}[label=$\bullet$, leftmargin=1.5cm]
+    \item \textbf{Collecter} : développer des connecteurs modulaires pour interroger automatiquement les sources documentaires (HAL, arXiv, INRA).
+    \item \textbf{Filtrer} : mettre en place un système de filtrage par pertinence thématique.
+    \item \textbf{Résumer} : générer des fiches de lecture automatiques pour chaque publication retenue.
+    \item \textbf{Recommander} : établir un système de classement par score de pertinence.
+    \item \textbf{Diffuser} : générer un rapport périodique (HTML) des nouvelles publications.
+    \item \textbf{Interagir} : développer un chatbot RAG permettant de poser des questions sur les articles collectés.
+\end{itemize}
+
+% ===================================================================
+% 1.3.5 POSITIONNEMENT PAR RAPPORT AUX OUTILS EXISTANTS
+% ===================================================================
+
+\subsubsection{Positionnement par rapport aux outils existants}
+% PAS DE \addcontentsline ici (automatique)
+
+Le projet se positionne comme une solution complémentaire aux bornes tactiles existantes :
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{5cm}|p{5cm}|p{5cm}|}
+\hline
+\textbf{Outil} & \textbf{Rôle} & \textbf{Mode} \\
+\hline
+Bornes tactiles & Consultation exploratoire & Manuel \\
+\hline
+Agent de veille & Centralisation, filtrage, diffusion & Automatique \\
+\hline
+Chatbot RAG & Interaction et réponse aux questions & Automatique \\
+\hline
+\end{tabular}
+\caption{Positionnement du projet par rapport aux outils existants}
+\end{table}
+
+L'agent ne remplace pas les bornes tactiles, mais les complète en apportant une couche d'automatisation, d'intelligence et d'interaction.
+
+% ===================================================================
+% 1.4 CONDUITE DE PROJET
+% ===================================================================
+
+\subsection{Conduite de projet}
+% PAS DE \addcontentsline ici (automatique)
+
+% ===================================================================
+% 1.4.1 MÉTHODOLOGIE DE TRAVAIL
+% ===================================================================
+
+\subsubsection{Méthodologie de travail}
+% PAS DE \addcontentsline ici (automatique)
+
+Le projet a été mené selon une approche itérative et incrémentale, en plusieurs phases :
+
+\begin{itemize}[label=$\bullet$, leftmargin=1.5cm]
+    \item \textbf{Prise en main et documentation} : familiarisation avec le contexte, les sources documentaires et les technologies envisagées.
+    \item \textbf{Développement du connecteur de collecte} : implémentation du module de collecte pour la source INRA.
+    \item \textbf{Filtrage et résumé} : mise en place du système de filtrage par mots-clés et de la génération des fiches de lecture.
+    \item \textbf{Recommandation et diffusion} : développement du système de score et de la génération du rapport HTML.
+    \item \textbf{Chatbot RAG et interface} : intégration du chatbot basé sur le RAG et développement de l'interface web de démonstration.
+    \item \textbf{Tests, documentation et soutenance} : validation du prototype, rédaction du rapport et préparation de la soutenance.
+\end{itemize}
+
+Chaque phase a été validée avec les encadrants avant de passer à la suivante, selon une démarche itérative.
+
+% ===================================================================
+% 1.5 CONCLUSION DU CHAPITRE
+% ===================================================================
+
+\subsection*{\textit{Conclusion : }}
+\addcontentsline{toc}{subsection}{Conclusion du chapitre 1}
+\begin{itshape}
+\noindent
+Ce chapitre a permis de poser le cadre général du projet en présentant la structure d'accueil, à savoir l'IAV Hassan II et son Centre de Documentation, ainsi que les missions et services de ce dernier. Nous avons exposé le constat initial ayant motivé ce projet, à savoir la veille documentaire manuelle et chronophage, et la problématique associée à l'automatisation de cette veille. Nous avons également présenté les objectifs poursuivis, avec un accent particulier sur l'intégration d'un chatbot RAG pour l'interaction avec les articles collectés, ainsi que la méthodologie adoptée pour mener à bien ce travail. Le chapitre suivant dresse un état de l'art des technologies et concepts mobilisés pour la réalisation de l'agent de veille documentaire.
+\end{itshape}
+\newpage

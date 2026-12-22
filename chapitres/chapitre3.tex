@@ -1,0 +1,469 @@
+\noindent
+{\Large \textbf{Chapitre 3 : }}
+
+\vspace{0.5cm}
+
+\noindent
+{\Large \textbf{Conception et architecture}}
+
+\vspace{1cm}
+
+% ===================================================================
+% SOMMAIRE DU CHAPITRE 3
+% ===================================================================
+
+\begin{center}
+    \textbf{SOMMAIRE}
+
+    \vspace{0.1cm}
+    \rule{\linewidth}{0.5pt}
+
+    \begin{enumerate}[label=\textbf{\arabic*}.]
+        \item \textbf{Introduction}
+        
+        \item \textbf{Spécifications fonctionnelles}
+        \begin{enumerate}[label=\arabic*.,leftmargin=2em]
+            \item Cartographie des sources (F1)
+            \item Connecteur de collecte modulaire (F2)
+            \item Filtrage thématique (F3)
+            \item Génération de fiches de lecture (F4)
+            \item Diffusion périodique (F5)
+            \item Alimentation du RAG (F6)
+        \end{enumerate}
+        
+        \item \textbf{Architecture du pipeline}
+        \begin{enumerate}[label=\arabic*.,leftmargin=2em]
+            \item Vue d'ensemble du pipeline
+            \item Schéma du pipeline
+            \item Diagramme de cas d'utilisation
+        \end{enumerate}
+        
+        \item \textbf{Choix technologiques}
+        \begin{enumerate}[label=\arabic*.,leftmargin=2em]
+            \item Langage de programmation : Python
+            \item Environnement de développement : VS Code
+            \item \textbf{Modèles de langage utilisés dans le projet}
+            \item Gestion de version : Git et GitHub
+            \item Base vectorielle : ChromaDB
+            \item Approche d'apprentissage du chatbot : RAG
+            \item Récapitulatif des choix technologiques
+        \end{enumerate}
+        
+        \item \textbf{Architecture technique}
+        \begin{enumerate}[label=\arabic*.,leftmargin=2em]
+            \item Schéma de l'architecture technique
+            \item Flux de communication entre les technologies
+            \item Diagramme de séquence
+        \end{enumerate}
+        
+        \item \textbf{Modèle de données}
+        \begin{enumerate}[label=\arabic*.,leftmargin=2em]
+            \item Structure des articles
+            \item Stockage des données
+        \end{enumerate}
+        
+        \item \textbf{Conclusion}
+    \end{enumerate}
+
+    \rule{\linewidth}{0.5pt}
+\end{center}
+
+\newpage
+
+% ===================================================================
+% CHAPITRE 3 : CONCEPTION ET ARCHITECTURE
+% ===================================================================
+
+\section{Conception et architecture}
+
+% ===================================================================
+% 3.1 INTRODUCTION
+% ===================================================================
+
+\subsection*{\textit{Introduction :}}
+\addcontentsline{toc}{subsection}{Introduction du chapitre 3}
+\begin{itshape}
+\noindent
+Ce chapitre présente la conception et l'architecture du système développé. Il détaille les spécifications fonctionnelles issues du cahier des charges (F1 à F6), l'architecture du pipeline en quatre phases, les choix technologiques retenus (Python, Ollama, Llama 3.2:3b, Phi, ChromaDB, RAG) ainsi que le modèle de données adopté. Ces éléments constituent la base sur laquelle l'implémentation présentée dans le chapitre suivant est construite.
+\end{itshape}
+
+% ===================================================================
+% 3.2 SPÉCIFICATIONS FONCTIONNELLES
+% ===================================================================
+
+\subsection{Spécifications fonctionnelles}
+
+Cette section présente les spécifications fonctionnelles du système, telles que définies dans le cahier des charges. Les fonctionnalités sont numérotées F1 à F6 et couvrent l'ensemble du pipeline de veille documentaire, de la collecte à la diffusion des résultats.
+
+\vspace{0.3cm}
+
+\subsubsection{Cartographie des sources (F1)}
+
+Documenter précisément, pour chaque source du périmètre, le mode d'accès technique disponible (API/RSS/scraping), les contraintes d'authentification, et les limites d'usage. Cette étape est essentielle pour garantir la faisabilité technique de la collecte.
+
+\vspace{0.3cm}
+
+\subsubsection{Connecteur de collecte modulaire (F2)}
+
+Développer un module Python indépendant par source, respectant une interface commune, afin qu'un nouveau connecteur puisse être ajouté sans modifier le reste du pipeline. Cette modularité assure l'évolutivité du système.
+
+\vspace{0.3cm}
+
+\subsection{Filtrage thématique (F3)}
+
+Chaque nouvelle publication collectée est soumise à un filtrage thématique basé sur une liste de mots-clés prédéfinis. Le système analyse les informations disponibles dans les articles afin d'identifier les publications correspondant aux thématiques ciblées. Seules les publications répondant aux critères de pertinence sont conservées pour la suite du pipeline.
+
+L'utilisation d'un modèle de langage en mode zero-shot pour améliorer cette sélection constitue une perspective d'évolution du système.
+
+\vspace{0.3cm}
+
+\subsubsection{Génération de fiches de lecture (F4)}
+
+Pour chaque publication retenue, générer automatiquement : titre, auteur(s), date, résumé en 3-4 phrases, mots-clés, thématique assignée, et un lien vers la ressource source.
+
+\vspace{0.3cm}
+
+\subsubsection{Diffusion périodique (F5)}
+
+Générer et envoyer un rapport récapitulatif (HTML) aux destinataires configurés, reprenant les fiches de lecture générées, groupées par thématique.
+
+\vspace{0.3cm}
+
+\subsubsection{Alimentation du RAG (F6)}
+
+Transmettre les publications retenues et leurs métadonnées au système de recherche sémantique (RAG) afin qu'elles deviennent immédiatement consultables via le chatbot.
+
+% ===================================================================
+% 3.3 ARCHITECTURE DU PIPELINE
+% ===================================================================
+
+\subsection{Architecture du pipeline}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{pics/pipeline (2).png}
+    \caption{Schéma global du pipeline de veille documentaire}
+    \label{fig:pipeline}
+\end{figure}
+
+Le pipeline de traitement est organisé en quatre phases principales, allant de la collecte des données à leur diffusion via le rapport HTML et le chatbot RAG.
+
+\vspace{0.3cm}
+
+\subsubsection{Phase 1 : Collecte}
+
+L'agent interroge trois types de sources hétérogènes :
+
+\begin{itemize}[label=$\bullet$, leftmargin=1.5cm]
+    \item \textbf{HAL} : collecte via API REST. La requête est envoyée à l'URL \texttt{https://api.hal.science/search} avec les paramètres de recherche appropriés. Les données sont reçues au format JSON.
+    \item \textbf{INRA Maroc} : collecte via web scraping. Le script télécharge la page HTML \texttt{https://www.inra.org.ma/fr/documents-scientifiques-et-techniques} et extrait les informations à l'aide de \texttt{BeautifulSoup}.
+    \item \textbf{Flux Atom} : collecte via flux Atom pour des plateformes comme arXiv, en utilisant la bibliothèque \texttt{feedparser}.
+\end{itemize}
+
+Les articles collectés sont ensuite normalisés dans un format commun.
+
+\vspace{0.3cm}
+
+\subsubsection{Phase 2 : Filtrage et enrichissement}
+
+Cette phase comprend trois opérations successives :
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.5cm]
+    \item \textbf{Filtrage thématique} : chaque article est soumis à un filtrage basé sur des mots-clés prédéfinis. Le système analyse les informations disponibles dans l'article afin de déterminer s'il correspond aux thématiques recherchées. Seuls les articles jugés pertinents sont conservés.
+    \item \textbf{Calcul du score de pertinence} : pour chaque article retenu, un score est calculé à partir de critères pondérés :
+    \begin{itemize}[label=$\circ$, leftmargin=2.5cm]
+        \item Présence de mots-clés dans le titre : +10 points par mot-clé.
+        \item Présence de mots-clés dans le résumé : +3 points par mot-clé.
+        \item Récence de l'article : +5 points si publié dans les 7 derniers jours, +3 points si dans les 30 derniers jours.
+    \end{itemize}
+    \item \textbf{Génération du résumé} : le modèle Llama 3.2:3b, exécuté localement via Ollama, génère un résumé automatique de 3 à 4 phrases pour chaque article retenu.
+\end{enumerate}
+
+\vspace{0.3cm}
+
+\subsubsection{Phase 3 : Indexation vectorielle (ChromaDB)}
+
+Les articles retenus subissent un processus d'indexation vectorielle :
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.5cm]
+    \item \textbf{Transformation en embeddings} : le contenu textuel de chaque article (titre + résumé) est transformé en vecteur numérique via le modèle \texttt{all-MiniLM-L6-v2} de Sentence Transformers.
+    \item \textbf{Stockage dans ChromaDB} : les embeddings sont stockés dans la base vectorielle ChromaDB, accompagnés des métadonnées suivantes : titre, source, date, lien et score.
+\end{enumerate}
+
+Cette indexation permet une recherche sémantique rapide pour le chatbot RAG.
+
+\vspace{0.3cm}
+
+\subsubsection{Phase 4 : Diffusion}
+
+Les résultats sont diffusés selon deux modalités :
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.5cm]
+    \item \textbf{Rapport HTML} : un rapport est généré contenant les articles classés par score, avec leurs résumés, scores et liens vers les sources originales.
+    \item \textbf{Chatbot RAG} : l'utilisateur peut poser des questions en langage naturel via l'interface web. Le système procède alors comme suit :
+    \begin{enumerate}[label=\arabic*., leftmargin=2.5cm]
+        \item La question est transformée en \textit{embedding} via le modèle \texttt{all-MiniLM-L6-v2}.
+        \item ChromaDB recherche les articles les plus similaires (similarité cosinus) et retourne les 3 plus pertinents.
+        \item Phi génère une réponse en utilisant ces articles comme contexte.
+        \item La réponse est affichée à l'utilisateur avec les sources citées.
+    \end{enumerate}
+\end{enumerate}
+
+% ===================================================================
+% 3.3.3 DIAGRAMME DE CAS D'UTILISATION
+% ===================================================================
+
+\subsubsection{Diagramme de cas d'utilisation}
+
+La figure \ref{fig:use_case} présente le diagramme de cas d'utilisation du système, identifiant les différents acteurs et leurs interactions avec l'agent de veille documentaire.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{pics/UseCaseNew (2)}
+    \caption{Diagramme de cas d'utilisation du système}
+    \label{fig:use_case}
+\end{figure}
+
+\vspace{0.3cm}
+\newpage
+\textbf{Acteurs :}
+\begin{itemize}[label=$\bullet$, leftmargin=1.5cm]
+    \item \textbf{Chercheur IAV} : consulte le rapport HTML, pose des questions via le chatbot RAG.
+    \item \textbf{Administrateur} : lance l'agent de veille et configure les sources.
+    \item \textbf{Système} : exécute automatiquement les tâches de collecte, filtrage, recommandation et diffusion.
+\end{itemize}
+
+\textbf{Cas d'utilisation :}
+\begin{itemize}[label=$\bullet$, leftmargin=1.5cm]
+    \item \textbf{Collecter les articles} : l'agent interroge les sources (HAL, arXiv, INRA) pour récupérer les nouvelles publications.
+    \item \textbf{Filtrer les articles} : l'agent applique un filtrage thématique basé sur des mots-clés prédéfinis afin de sélectionner les publications correspondant aux thématiques recherchées.
+    \item \textbf{Classer les articles} : l'agent attribue un score de pertinence à chaque article.
+    \item \textbf{Générer le rapport} : l'agent produit un rapport HTML des articles classés.
+    \item \textbf{Répondre aux questions} : le chatbot RAG répond aux questions du chercheur.
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Relations <<include>> :}
+\begin{itemize}[label=$\bullet$, leftmargin=1.5cm]
+    \item \textbf{Générer le rapport} inclut \textbf{Filtrer les articles} et \textbf{Classer les articles}.
+\end{itemize}
+% ===================================================================
+% 3.4 CHOIX TECHNOLOGIQUES
+% ===================================================================
+
+\subsection{Choix technologiques}
+
+Cette section présente et justifie les principaux choix technologiques retenus pour le développement du système.
+
+\vspace{0.3cm}
+
+\subsubsection{Langage de programmation : Python}
+
+\begin{minipage}{0.55\textwidth}
+    Python a été choisi comme langage de programmation principal pour son écosystème riche en bibliothèques NLP et IA, sa simplicité d'utilisation et sa large adoption dans la communauté scientifique. Il permet un développement rapide et une intégration facile avec les bibliothèques de collecte, de traitement et d'IA.
+\end{minipage}
+\hfill
+\begin{minipage}{0.4\textwidth}
+    \centering
+    \includegraphics[width=0.5\textwidth]{pics/python.png}
+\end{minipage}
+
+\vspace{0.5cm}
+
+\subsubsection{Environnement de développement : VS Code}
+
+\begin{minipage}{0.4\textwidth}
+    \centering
+    \includegraphics[width=0.7\textwidth]{pics/vsss.png}
+\end{minipage}
+\hfill
+\begin{minipage}{0.55\textwidth}
+    Visual Studio Code (VS Code) a été choisi comme environnement de développement pour ses nombreuses extensions (Python, GitLens, etc.), son débogage interactif, son intégration native avec Python et sa légèreté. Il offre également une intégration avec Git, facilitant le suivi des versions.
+\end{minipage}
+
+\vspace{0.5cm}
+
+\subsubsection{Modèles de langage : Llama 3.2:3b et Phi}
+
+\begin{minipage}{0.55\textwidth}
+    Deux modèles de langage sont utilisés dans le système via Ollama pour répondre à des besoins distincts. Llama 3.2:3b est utilisé pour la génération automatique des résumés des articles retenus, tandis que Phi intervient dans le chatbot RAG pour générer des réponses contextualisées à partir des articles retrouvés dans ChromaDB. Cette séparation des responsabilités permet d'exploiter les capacités de chaque modèle selon la fonctionnalité concernée.
+\end{minipage}
+\hfill
+\begin{minipage}{0.4\textwidth}
+    \centering
+    \includegraphics[width=0.7\textwidth]{pics/phi.png}
+\end{minipage}
+
+\vspace{0.5cm}
+
+\subsubsection{Gestion de version : Git et GitHub}
+
+\begin{minipage}{0.4\textwidth}
+    \centering
+    \includegraphics[width=0.7\textwidth]{pics/git.png}
+\end{minipage}
+\hfill
+\begin{minipage}{0.55\textwidth}
+    Git a été utilisé comme système de contrôle de version pour suivre l'évolution du code, gérer les branches et faciliter la collaboration. GitHub a été choisi comme plateforme d'hébergement du dépôt distant, permettant la sauvegarde du code, le suivi des issues et le partage du projet \cite{dessein2026}.
+\end{minipage}
+
+\vspace{0.5cm}
+
+\subsubsection{Base vectorielle : ChromaDB}
+
+\begin{minipage}{0.55\textwidth}
+    ChromaDB a été retenu comme base vectorielle pour stocker les embeddings des articles et permettre une recherche sémantique rapide via la similarité cosinus \cite{designveloper2026}. Il est persistant, facile à utiliser et s'intègre parfaitement avec Python.
+\end{minipage}
+\hfill
+\begin{minipage}{0.4\textwidth}
+    \centering
+    \includegraphics[width=0.6\textwidth]{pics/chromaDB.png}
+\end{minipage}
+
+\vspace{0.5cm}
+
+\subsubsection{Approche d'apprentissage du chatbot : RAG}
+
+\begin{minipage}{0.4\textwidth}
+    \centering
+    \includegraphics[width=0.8\textwidth]{pics/RRAG.png}
+\end{minipage}
+\hfill
+\begin{minipage}{0.55\textwidth}
+    Le choix du RAG est motivé par l'absence de GPU (contrairement au fine-tuning), la traçabilité des réponses (sources citées) et l'évolutivité du système. Il permet d'ajouter facilement de nouveaux articles sans ré-entraîner le modèle.
+\end{minipage}
+
+\vspace{0.5cm}
+
+
+
+% ===================================================================
+% 3.5 ARCHITECTURE TECHNIQUE
+% ===================================================================
+
+\subsection{Architecture technique}
+
+Cette section présente l'architecture technique du système, illustrant l'organisation des différents composants et les flux de communication entre eux.
+
+\vspace{0.2cm}
+
+\subsubsection{Schéma de l'architecture technique}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{pics/imagenv1 (2).png}
+    \caption{Architecture technique du système}
+    \label{fig:archi_technique}
+\end{figure}
+
+\vspace{0.2cm}
+
+\subsubsection{Flux de communication entre les technologies}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{pics/imagenv3 (2).png}
+    \caption{Flux de communication entre les technologies}
+    \label{fig:flux_communication}
+\end{figure}
+
+\vspace{0.3cm}
+\newpage
+\noindent
+\textbf{Description des flux :}
+
+\begin{itemize}[label=$\bullet$, leftmargin=1.5cm]
+    \item \textbf{Chercheur → Interface web} : L'utilisateur consulte les résultats et pose des questions via l'interface.
+    \item \textbf{Interface web → API Flask} : Les questions sont envoyées via des requêtes HTTP (POST /api/chat).
+    \item \textbf{API Flask → Chatbot RAG} : L'API transmet la question au chatbot pour traitement.
+    \item \textbf{Chatbot RAG → ChromaDB} : Recherche des articles pertinents via similarité cosinus.
+    \item \textbf{ChromaDB → Chatbot RAG} : Retourne les 3 articles les plus pertinents.
+    \item \textbf{Chatbot RAG → Phi} : Transmission du contexte constitué des articles retrouvés dans ChromaDB au modèle Phi afin de générer une réponse contextualisée à la question de l'utilisateur.
+    \item \textbf{Phi → Chatbot RAG} : Retourne la réponse générée avec les sources citées.
+    \item \textbf{Chatbot RAG → API Flask} : La réponse est renvoyée à l'API.
+    \item \textbf{API Flask → Interface web} : La réponse est affichée à l'utilisateur.
+    \item \textbf{Agent de veille → Sources} : Collecte des articles via API (HAL), scraping (INRA) ou flux Atom (arXiv).
+    \item \textbf{Agent de veille → Fichiers JSON} : Stockage des articles traités.
+    \item \textbf{Agent de veille → ChromaDB} : Indexation des articles sous forme d'embeddings.
+    \item \textbf{Agent de veille → Llama 3.2:3b} : Transmission des informations de chaque article retenu au modèle Llama 3.2:3b pour la génération automatique de son résumé.
+    \item \textbf{Agent de veille → Rapport HTML} : Génération du rapport de veille.
+\end{itemize}
+
+\vspace{0.3cm}
+
+\subsubsection{Diagramme de séquence}
+
+La figure \ref{fig:sequence_diagram} présente le diagramme de séquence illustrant l'interaction entre le chercheur et le chatbot RAG.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{pics/diagramme_sequenceNew.png}
+    \caption{Diagramme de séquence de l'interaction chatbot}
+    \label{fig:sequence_diagram}
+\end{figure}
+
+\vspace{0.3cm}
+
+\textbf{Description des échanges :}
+\begin{enumerate}[label=\arabic*., leftmargin=1.5cm]
+    \item Le chercheur pose une question via l'interface web.
+    \item L'interface envoie la question à l'API Flask.
+    \item L'API transmet la question au chatbot RAG.
+    \item Le chatbot interroge ChromaDB pour rechercher les articles pertinents.
+    \item ChromaDB retourne les articles les plus similaires.
+    \item Le chatbot demande à Phi de générer une réponse à partir des articles retrouvés dans ChromaDB.
+    \item Phi retourne la réponse générée.
+    \item Le chatbot renvoie la réponse à l'API Flask.
+    \item L'API Flask affiche la réponse sur l'interface web.
+    \item L'interface web affiche la réponse au chercheur.
+\end{enumerate}
+
+% ===================================================================
+% 3.6 MODÈLE DE DONNÉES
+% ===================================================================
+
+\subsection{Modèle de données}
+
+Cette section présente le modèle de données adopté pour le système, définissant la structure des articles et le stockage des données.
+
+\vspace{0.3cm}
+
+\subsubsection{Structure des articles}
+
+Chaque article collecté et traité par le système est représenté par un dictionnaire JSON contenant les champs suivants. Ce modèle a été volontairement simplifié pour répondre aux contraintes du prototype, en se concentrant sur les informations essentielles à la veille documentaire.
+\begin{lstlisting}[language=Python, caption=Structure d'un article]
+{
+    "titre": "Titre de l'article",
+    "lien": "https://...",
+    "date": "2026-07-09",
+    "resume": "Resume de l article",
+    "source": "INRA Maroc",
+    "score": 45,
+    "date_collecte": "2026-07-10 14:30:00"
+}
+\end{lstlisting}
+
+\vspace{0.3cm}
+
+\subsubsection{Stockage des données}
+
+Le système utilise deux modes de stockage complémentaires :
+
+\begin{itemize}[label=$\bullet$, leftmargin=1.5cm]
+    \item \textbf{JSON} : Les articles sont stockés dans un fichier \texttt{articles.json} à la racine du projet. Ce format permet une consultation et une modification manuelle faciles, idéales pour un prototype.
+    \item \textbf{ChromaDB} : Les embeddings des articles sont stockés dans une base vectorielle pour permettre une recherche sémantique rapide par le chatbot RAG.
+\end{itemize}
+
+
+% ===================================================================
+% 3.7 CONCLUSION
+% ===================================================================
+
+\subsection*{\textit{Conclusion :}}
+\addcontentsline{toc}{subsection}{Conclusion du chapitre 3}
+\begin{itshape}
+\noindent
+Ce chapitre a présenté la conception et l'architecture du système développé. Nous avons détaillé les spécifications fonctionnelles (F1 à F6), l'architecture du pipeline en quatre phases, les choix technologiques (Choix technologiques : Python, Ollama, Llama 3.2:3b, Phi, ChromaDB, RAG), ainsi que l'architecture technique et le modèle de données. Les diagrammes UML (cas d'utilisation et séquence) ont permis de modéliser le système. Ces éléments constituent la base sur laquelle l'implémentation présentée dans le chapitre suivant est construite.
+\end{itshape}
+\newpage
